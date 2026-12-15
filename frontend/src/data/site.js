@@ -5,6 +5,7 @@ export const profile = {
   location: "Hyderabad, India",
   email: "adhirathkdg@gmail.com",
   resume: "/resume.pdf",
+  sourceRepo: "https://github.com/AdhirathKumar/portfolio-website",
   links: [
     { label: "GitHub", href: "https://github.com/AdhirathKumar", handle: "github.com/AdhirathKumar" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/adhirath-kumar/", handle: "linkedin.com/in/adhirath-kumar" },

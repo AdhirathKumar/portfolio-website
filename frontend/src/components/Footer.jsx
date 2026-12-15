@@ -67,7 +67,12 @@ export default function Footer() {
       <div className="border-t border-line">
         <div className="page-container flex flex-col gap-2 py-5 text-xs text-ink-muted sm:flex-row sm:justify-between">
           <span>© {new Date().getFullYear()} {profile.name}</span>
-          <span>Designed and built by hand, with a little help from AI.</span>
+          <span>
+            Designed and built by hand, with a little help from AI.{" "}
+            <a href={profile.sourceRepo} target="_blank" rel="noopener noreferrer" className="link">
+              View the source
+            </a>
+          </span>
         </div>
       </div>
     </footer>
