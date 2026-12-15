@@ -1,0 +1,27 @@
+# Python bytecode
+**/__pycache__/
+**/*.py[cod]
+**/*.so
+
+# Virtual environment
+.venv/
+venv/
+ENV/
+
+# Local databases & logs
+*.db
+*.sqlite
+*.log
+
+# Environments and Secrets
+.env
+.env.*
+!.env.example
+
+# Git
+.git/
+.gitignore
+
+# Docker configuration
+Dockerfile
+.dockerignore

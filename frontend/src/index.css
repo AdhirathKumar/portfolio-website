@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scrollbar-gutter: stable;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-ivory text-ink font-sans antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  ::selection {
+    @apply bg-clay-tint text-ink;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-clay ring-offset-2 ring-offset-ivory;
+  }
+
+  h1, h2, h3 {
+    font-optical-sizing: auto;
+  }
+
+  /* Material Symbols — keep glyph width fixed so labels don't shift while the font loads */
+  .material-symbols-outlined {
+    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+    display: inline-block;
+    width: 1em;
+    overflow: hidden;
+    line-height: 1;
+    user-select: none;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #d1ccbf transparent;
+  }
+}
+
+@layer components {
+  .page-container {
+    @apply mx-auto w-full max-w-page px-5 sm:px-8;
+  }
+
+  .eyebrow {
+    @apply font-mono text-eyebrow uppercase text-ink-muted;
+  }
+
+  .card {
+    @apply rounded-2xl border border-line bg-white/70 shadow-card;
+  }
+
+  .card-hover {
+    @apply transition duration-300 ease-out hover:-translate-y-0.5 hover:border-line-strong hover:bg-white hover:shadow-lift;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-[15px] font-medium transition duration-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply btn bg-ink text-ivory hover:bg-ink-soft;
+  }
+
+  .btn-accent {
+    @apply btn bg-clay-strong text-white hover:bg-clay-deep;
+  }
+
+  .btn-secondary {
+    @apply btn border border-line-strong bg-white/60 text-ink hover:border-ink-faint hover:bg-white;
+  }
+
+  .link {
+    @apply text-clay-strong underline decoration-clay/40 decoration-1 underline-offset-[3px] transition-colors hover:decoration-clay-strong;
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-line-strong bg-white px-4 py-2.5 text-[15px] text-ink placeholder:text-ink-faint transition focus:border-clay focus:outline-none focus:ring-4 focus:ring-clay/15;
+  }
+
+  .field-label {
+    @apply text-sm font-medium text-ink-soft;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

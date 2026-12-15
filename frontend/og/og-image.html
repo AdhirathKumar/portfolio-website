@@ -1,0 +1,66 @@
+<!doctype html>
+<!--
+  Source for public/og-image.png (the link-preview image). Regenerate with:
+  "C:\Program Files\Google\Chrome\Application\chrome.exe" --headless --disable-gpu --hide-scrollbars ^
+    --force-device-scale-factor=1 --window-size=1200,630 --virtual-time-budget=5000 ^
+    --screenshot=public\og-image.png og\og-image.html
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=JetBrains+Mono:wght@400;500&display=block" rel="stylesheet" />
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    background: #faf9f5;
+    color: #141413;
+    font-family: Geist, system-ui, sans-serif;
+    position: relative;
+    padding: 72px 80px;
+    display: flex;
+    flex-direction: column;
+  }
+  .wash {
+    position: absolute; inset: 0;
+    background: radial-gradient(45% 60% at 88% 30%, rgba(217, 119, 87, 0.20), transparent 70%);
+  }
+  .top { display: flex; align-items: center; gap: 14px; position: relative; }
+  .mark {
+    width: 48px; height: 48px; border-radius: 12px; background: #141413; color: #faf9f5;
+    display: flex; align-items: center; justify-content: center;
+    font-family: Newsreader, serif; font-style: italic; font-weight: 500; font-size: 23px;
+  }
+  .name { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+  .eyebrow {
+    margin-top: 64px; position: relative;
+    font-family: "JetBrains Mono", monospace; font-size: 18px; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase; color: #5e5d59;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: #d97757; }
+  h1 {
+    position: relative; margin-top: 22px; max-width: 900px;
+    font-family: Newsreader, serif; font-weight: 400; font-size: 76px;
+    line-height: 1.04; letter-spacing: -0.025em;
+  }
+  h1 em { color: #b4532f; }
+  .foot {
+    position: relative; margin-top: auto;
+    display: flex; justify-content: space-between; align-items: flex-end;
+    font-size: 21px; color: #5e5d59;
+  }
+  .url { font-family: "JetBrains Mono", monospace; font-size: 20px; color: #141413; }
+</style>
+</head>
+<body>
+  <div class="wash"></div>
+  <div class="top"><span class="mark">ak</span><span class="name">Adhirath Kumar Dasgupta</span></div>
+  <div class="eyebrow"><span class="dot"></span>AI Systems Engineer · Hyderabad, India</div>
+  <h1>I build the backend systems that make <em>LLMs</em> useful.</h1>
+  <div class="foot">
+    <span>LLM pipelines · AI agents · FastAPI backends</span>
+    <span class="url">akdasgupta.in</span>
+  </div>
+</body>
+</html>

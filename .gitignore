@@ -1,0 +1,28 @@
+# Environment files: keep secrets out of git.
+# frontend/.env.production only holds the public API URL and is committed on purpose.
+.env
+.env.*
+!.env.production
+!.env.example
+*.local
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.db
+*.sqlite3
+
+# Node
+node_modules/
+dist/
+
+# Local tooling and notes
+.claude/
+.agents/
+.vscode/
+.idea/
+temp/
+tests/
+*.log
+.DS_Store
