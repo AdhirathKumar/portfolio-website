@@ -5,6 +5,7 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import Chatbot from "./components/Chatbot";
 import HomePage from "./pages/HomePage";
+import UnderConstructionPage from "./pages/UnderConstructionPage";
 
 // Every page but Home is its own chunk, fetched on navigation
 const AboutPage = lazy(() => import("./pages/AboutPage"));
@@ -18,7 +19,13 @@ const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
 // Keeps the footer below the fold while a page chunk loads
 const PageFallback = () => <div className="min-h-[60vh]" aria-busy="true" />;
 
+// While true, every route shows the under-construction page instead of the site.
+// Set back to false to restore the full site.
+const SITE_UNDER_CONSTRUCTION = true;
+
 function App() {
+  if (SITE_UNDER_CONSTRUCTION) return <UnderConstructionPage />;
+
   return (
     <BrowserRouter>
       {/* Permanent favicon — Helmet owns these so they are never stripped */}
