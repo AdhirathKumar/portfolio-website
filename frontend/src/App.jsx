@@ -21,7 +21,7 @@ const PageFallback = () => <div className="min-h-[60vh]" aria-busy="true" />;
 
 // While true, every route shows the under-construction page instead of the site.
 // Set back to false to restore the full site.
-const SITE_UNDER_CONSTRUCTION = true;
+const SITE_UNDER_CONSTRUCTION = false;
 
 // Re-keys the page on navigation so each route gets a short crossfade (see .route-view)
 function RouteView({ children }) {
