@@ -162,7 +162,7 @@ def chat_endpoint(req: ChatRequest):
             new_token = create_chat_state_token(new_history)
             yield f"\n__STATE_TOKEN__:{new_token}"
 
-        return StreamingResponse(mock_stream_generator(), media_type="text/plain")
+        return StreamingResponse(mock_stream_generator(), media_type="text/plain", headers={"X-Chat-Model": "local-fallback"})
 
     try:
         from google.genai import types
@@ -219,7 +219,7 @@ def chat_endpoint(req: ChatRequest):
                 new_token = create_chat_state_token(new_history)
                 yield f"\n__STATE_TOKEN__:{new_token}"
 
-            return StreamingResponse(error_fallback_stream_generator(), media_type="text/plain")
+            return StreamingResponse(error_fallback_stream_generator(), media_type="text/plain", headers={"X-Chat-Model": "local-fallback"})
 
         def response_stream_generator(initial_chunk, stream_iterator):
             accumulated_reply = ""
@@ -240,7 +240,7 @@ def chat_endpoint(req: ChatRequest):
             # Append the signed token protocol chunk
             yield f"\n__STATE_TOKEN__:{new_token}"
                     
-        return StreamingResponse(response_stream_generator(first_chunk, response_stream), media_type="text/plain")
+        return StreamingResponse(response_stream_generator(first_chunk, response_stream), media_type="text/plain", headers={"X-Chat-Model": selected_model})
 
     except Exception as e:
         print(f"Error calling Gemini Chat: {e}")
@@ -259,4 +259,4 @@ def chat_endpoint(req: ChatRequest):
             new_token = create_chat_state_token(new_history)
             yield f"\n__STATE_TOKEN__:{new_token}"
 
-        return StreamingResponse(fallback_stream_generator(), media_type="text/plain")
+        return StreamingResponse(fallback_stream_generator(), media_type="text/plain", headers={"X-Chat-Model": "local-fallback"})

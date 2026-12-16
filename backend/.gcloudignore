@@ -1,0 +1,10 @@
+# Files left out of `gcloud run deploy --source` uploads.
+.gcloudignore
+.venv/
+**/__pycache__/
+**/*.py[cod]
+*.db
+*.sqlite
+*.log
+.env
+.env.*

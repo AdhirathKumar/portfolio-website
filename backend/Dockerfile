@@ -1,5 +1,5 @@
 # Use a slim Python base image
-FROM python:3.12-slim-bookworm
+FROM python:3.13-slim-bookworm
 
 # Install system dependencies (curl for healthchecks)
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -13,7 +13,8 @@ RUN pip install --no-cache-dir uv
 WORKDIR /app
 
 # Enable bytecode compilation
-ENV UV_COMPILE_BYTECODE=1
+ENV UV_COMPILE_BYTECODE=1 \
+    UV_PYTHON_DOWNLOADS=never
 
 # Copy lockfile and project configuration first to cache dependency layers
 COPY pyproject.toml uv.lock ./

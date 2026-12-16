@@ -44,6 +44,7 @@ app.add_middleware(
     allow_credentials=True,
     allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["Content-Type", "Accept", "X-Admin-Secret"],
+    expose_headers=["X-Chat-Model"],
 )
 
 # Attach Routers
