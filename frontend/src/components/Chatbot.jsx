@@ -7,11 +7,11 @@ const ChatWindow = lazy(loadChatWindow);
 
 function ChatWindowFallback() {
   return (
-    <div className="flex h-[min(560px,calc(100dvh-7rem))] w-[calc(100vw-2rem)] items-center justify-center rounded-2xl border border-line bg-white shadow-float sm:w-96">
+    <div className="flex h-[min(560px,calc(100dvh-7rem))] w-[calc(100vw-2rem)] items-center justify-center rounded-md border border-line-strong bg-panel shadow-float sm:w-96">
       <div className="flex items-center gap-1" aria-label="Loading chat">
-        <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-clay/70 [animation-delay:0ms]" />
-        <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-clay/70 [animation-delay:150ms]" />
-        <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-clay/70 [animation-delay:300ms]" />
+        <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-signal/70 [animation-delay:0ms]" />
+        <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-signal/70 [animation-delay:150ms]" />
+        <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-signal/70 [animation-delay:300ms]" />
       </div>
     </div>
   );
@@ -112,7 +112,7 @@ export default function Chatbot() {
           </Suspense>
         )}
         {highlightActive && (
-          <div className="pointer-events-none absolute inset-0 z-10 animate-chatbot-glow rounded-2xl border border-clay/70" />
+          <div className="pointer-events-none absolute inset-0 z-10 rounded-md ring-2 ring-signal ring-offset-2 ring-offset-paper" />
         )}
       </div>
 
@@ -122,16 +122,16 @@ export default function Chatbot() {
         onMouseEnter={loadChatWindow}
         onFocus={loadChatWindow}
         aria-label={open ? "Close chat" : "Open chat"}
-        className={`pointer-events-auto relative flex h-14 w-14 items-center justify-center rounded-full bg-ink text-ivory shadow-lift transition-all duration-300 hover:bg-ink-soft ${
-          open ? "" : "hover:scale-105"
-        } ${highlightActive && !open ? "animate-chatbot-glow" : ""}`}
+        className={`pointer-events-auto relative flex h-14 w-14 items-center justify-center rounded-md bg-ink text-paper shadow-float transition-all duration-300 hover:bg-ink-soft ${
+          open ? "" : "hover:-translate-y-0.5"
+        } ${highlightActive && !open ? "ring-2 ring-signal ring-offset-2 ring-offset-paper" : ""}`}
       >
         <span
-          className={`material-symbols-outlined text-[26px] transition-all duration-300 ${
+          className={`material-symbols-outlined text-[24px] transition-all duration-300 ${
             open ? "opacity-0 scale-75 absolute" : "opacity-100 scale-100"
           }`}
         >
-          auto_awesome
+          forum
         </span>
         <span
           className={`material-symbols-outlined text-[22px] transition-all duration-300 ${
@@ -143,7 +143,7 @@ export default function Chatbot() {
 
         {/* Unread dot */}
         {hasNewMessage && !open && (
-          <span className="absolute right-0.5 top-0.5 h-3.5 w-3.5 rounded-full border-2 border-ivory bg-clay" />
+          <span className="absolute right-0.5 top-0.5 h-3.5 w-3.5 rounded-full border-2 border-paper bg-signal" />
         )}
       </button>
     </div>

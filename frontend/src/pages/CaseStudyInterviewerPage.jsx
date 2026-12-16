@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import PageMeta from "../components/PageMeta";
-import Chip from "../components/Chip";
 import InterviewerDiagram from "../components/InterviewerDiagram";
 
 const LIVE_URL = "https://ai-interviewer.akdasgupta.in/?utm_source=portfolio&utm_medium=case-study";
@@ -13,6 +12,15 @@ const facts = [
   { label: "Role", value: "Solo: product, design, frontend, backend, deploy" },
   { label: "Status", value: "Live and free: a non-commercial side project" },
   { label: "Interview", value: "15 minutes, spoken, tailored to a job and your resume" },
+];
+
+// The limits the design had to work within, restated from the decisions below
+const constraints = [
+  "A Gemini Live connection lasts about 10 minutes; an interview lasts 15.",
+  "The API lives on a different domain from the site, and browsers increasingly refuse cross-site cookies.",
+  "It's a free side project I fund myself: no payments, so usage needs limits.",
+  "Job descriptions, resumes and transcripts are user-supplied text that ends up in prompts.",
+  "Microphones record at 48 or 44.1 kHz; Gemini Live wants 16 kHz.",
 ];
 
 const stack = ["React 19", "FastAPI", "WebSockets", "Gemini Live", "Gemini 3.8 Flash", "AudioWorklet", "PostgreSQL", "Cloud Run", "Cloudflare Pages"];
@@ -98,6 +106,28 @@ const next = [
   "Keep one instance warm so the first interview after a quiet spell doesn't wait for a cold start.",
 ];
 
+const ExternalIcon = () => (
+  <span className="material-symbols-outlined text-[18px]" aria-hidden="true">north_east</span>
+);
+
+// A document section: title in the left column, content on the right, separated by a hairline
+function Section({ id, title, lede, children, wide }) {
+  return (
+    <section aria-labelledby={id} className="border-t border-line">
+      <div className="page-container py-20 md:py-24">
+        <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-12">
+          <h2 id={id} className="heading">{title}</h2>
+          <div className="flex max-w-prose flex-col gap-5">
+            {lede && <p className="text-lede text-ink">{lede}</p>}
+            {!wide && children}
+          </div>
+        </div>
+        {wide && <div className="mt-12">{children}</div>}
+      </div>
+    </section>
+  );
+}
+
 export default function CaseStudyInterviewerPage() {
   return (
     <>
@@ -109,146 +139,133 @@ export default function CaseStudyInterviewerPage() {
       />
 
       <article>
-        <header className="page-container flex flex-col gap-6 pb-12 pt-16 md:pt-24">
-          <Link to="/projects" className="inline-flex w-fit items-center gap-1 text-sm text-ink-muted hover:text-ink">
-            <span className="material-symbols-outlined text-[18px]">arrow_back</span>
+        <header className="page-container pb-20 pt-16 md:pb-24 md:pt-24">
+          <Link to="/projects" className="text-sm text-ink-muted transition-colors hover:text-ink">
             All projects
           </Link>
-          <span className="eyebrow">Case study</span>
-          <h1 className="max-w-4xl font-serif text-title-lg text-ink">
-            A mock interviewer you can actually <em className="font-normal text-clay-strong">talk</em> to.
-          </h1>
-          <p className="max-w-2xl text-lg leading-relaxed text-ink-muted">
-            AI Interviewer runs a spoken, 15-minute mock interview built from the job you're applying for, then
-            grades it with feedback that quotes your own answers. It's free to use. This is how it works, and the
-            decisions behind it.
-          </p>
-          <div className="flex flex-wrap items-center gap-3">
-            <a href={LIVE_URL} target="_blank" rel="noopener" className="btn-primary">
-              Try it live
-              <span className="material-symbols-outlined text-[18px]">arrow_outward</span>
-            </a>
-          </div>
+          <p className="eyebrow mt-10">Case study</p>
+          <h1 className="heading-lg mt-3 max-w-4xl">A mock interviewer you can actually talk to</h1>
 
-          <dl className="mt-6 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3">
-            {facts.map(({ label, value }) => (
-              <div key={label} className="flex flex-col gap-1 bg-ivory p-5">
-                <dt className="eyebrow">{label}</dt>
-                <dd className="text-[15px] text-ink">{value}</dd>
+          <div className="mt-8 grid gap-12 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-16">
+            <div className="flex flex-col items-start gap-8">
+              <p className="max-w-2xl text-lede text-ink-muted">
+                AI Interviewer runs a spoken, 15-minute mock interview built from the job you're applying for, then
+                grades it with feedback that quotes your own answers. It's free to use. This is how it works, and the
+                decisions behind it.
+              </p>
+              <a href={LIVE_URL} target="_blank" rel="noopener" className="btn-primary">
+                Try it live
+                <ExternalIcon />
+                <span className="sr-only">(opens in a new tab)</span>
+              </a>
+            </div>
+
+            <dl className="border-t border-line text-[15px]">
+              {facts.map(({ label, value }) => (
+                <div key={label} className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-4 border-b border-line py-3">
+                  <dt className="text-ink-muted">{label}</dt>
+                  <dd className="text-ink">{value}</dd>
+                </div>
+              ))}
+              <div className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-4 border-b border-line py-3">
+                <dt className="text-ink-muted">Stack</dt>
+                <dd>
+                  <ul className="flex flex-wrap gap-1.5">
+                    {stack.map((s) => (
+                      <li key={s} className="rounded border border-line px-2 py-0.5 text-[13px] leading-5 text-ink-soft">{s}</li>
+                    ))}
+                  </ul>
+                </dd>
               </div>
-            ))}
-          </dl>
-          <div className="flex flex-wrap gap-1.5">
-            {stack.map((s) => <Chip key={s} className="!px-2.5 !py-0.5 !text-xs">{s}</Chip>)}
+            </dl>
           </div>
         </header>
 
-        <section className="border-y border-line bg-cream/60">
-          <div className="page-container grid gap-10 py-16 md:grid-cols-[1fr_1.4fr]">
-            <div className="flex flex-col gap-4">
-              <span className="eyebrow">The problem</span>
-              <h2 className="font-serif text-title text-ink">Reading questions isn't the same as answering them out loud.</h2>
-            </div>
-            <div className="flex flex-col gap-4 text-[17px] leading-relaxed text-ink-soft">
-              <p>
-                Most interview prep is silent: lists of common questions, or notes on how you'd answer. The hard part of an
-                interview is saying it well, under a little pressure, while someone probes the vague bits. Practising that
-                usually needs another person, and generic question lists don't match the role you're going for.
-              </p>
-              <p>
-                The goal was an interviewer you can talk to at any hour, which asks what <em>this</em> job would ask, pushes
-                back like a real interviewer, and gives feedback you can act on.
-              </p>
-            </div>
-          </div>
-        </section>
+        <Section id="problem" title="Problem" lede="Reading questions isn't the same as answering them out loud.">
+          <p className="text-ink-soft">
+            Most interview prep is silent: lists of common questions, or notes on how you'd answer. The hard part of an
+            interview is saying it well, under a little pressure, while someone probes the vague bits. Practising that
+            usually needs another person, and generic question lists don't match the role you're going for.
+          </p>
+          <p className="text-ink-soft">
+            The goal was an interviewer you can talk to at any hour, which asks what this job would ask, pushes
+            back like a real interviewer, and gives feedback you can act on.
+          </p>
+        </Section>
 
-        <section className="page-container flex flex-col gap-8 py-16">
-          <div className="flex flex-col gap-3">
-            <span className="eyebrow">How it works</span>
-            <h2 className="font-serif text-title text-ink">Three steps for the candidate.</h2>
-          </div>
-          <ol className="grid gap-5 md:grid-cols-3">
+        <Section id="constraints" title="Constraints">
+          <ul className="border-t border-line">
+            {constraints.map((item) => (
+              <li key={item} className="border-b border-line py-3 text-ink-soft">{item}</li>
+            ))}
+          </ul>
+        </Section>
+
+        <Section id="flow" title="How it works" lede="Three steps for the candidate.">
+          <ol className="border-t border-line">
             {flow.map(({ step, detail }, i) => (
-              <li key={step} className="card flex flex-col gap-3 p-6">
-                <span className="font-mono text-sm text-clay-strong">0{i + 1}</span>
-                <h3 className="font-serif text-2xl text-ink">{step}</h3>
-                <p className="text-[15px] leading-relaxed text-ink-muted">{detail}</p>
+              <li key={step} className="grid grid-cols-[2rem_minmax(0,1fr)] gap-2 border-b border-line py-5">
+                <span className="font-medium tabular-nums text-ink-muted" aria-hidden="true">{i + 1}.</span>
+                <div className="flex flex-col gap-1.5">
+                  <h3 className="text-lg font-semibold text-ink">{step}</h3>
+                  <p className="text-[16px] text-ink-muted">{detail}</p>
+                </div>
               </li>
             ))}
           </ol>
-        </section>
+        </Section>
 
-        <section className="page-container flex flex-col gap-8 pb-16">
-          <div className="flex flex-col gap-3">
-            <span className="eyebrow">Architecture</span>
-            <h2 className="font-serif text-title text-ink">One socket for the conversation, a background job for the grade.</h2>
-          </div>
+        <Section
+          id="architecture"
+          title="Architecture"
+          lede="One socket for the conversation, a background job for the grade."
+          wide
+        >
           <InterviewerDiagram />
-        </section>
+        </Section>
 
-        <section className="border-t border-line">
-          <div className="page-container flex flex-col gap-10 py-16">
-            <div className="flex flex-col gap-3">
-              <span className="eyebrow">Key decisions</span>
-              <h2 className="font-serif text-title text-ink">What mattered, and why.</h2>
-            </div>
-            <div className="grid gap-x-12 gap-y-10 md:grid-cols-2">
-              {decisions.map(({ title, body }, i) => (
-                <div key={title} className="flex flex-col gap-3">
-                  <h3 className="flex items-baseline gap-3 font-serif text-2xl text-ink">
-                    <span className="font-mono text-sm text-clay-strong">{String(i + 1).padStart(2, "0")}</span>
-                    {title}
-                  </h3>
-                  {body.map((p) => <p key={p.slice(0, 40)} className="text-[16px] leading-relaxed text-ink-soft">{p}</p>)}
-                </div>
-              ))}
-            </div>
+        <Section id="decisions" title="Key decisions" lede="What mattered, and why.">
+          <div className="border-t border-line">
+            {decisions.map(({ title, body }) => (
+              <div key={title} className="flex flex-col gap-3 border-b border-line py-8">
+                <h3 className="text-xl font-semibold leading-snug text-ink [font-stretch:106%]">{title}</h3>
+                {body.map((p) => <p key={p.slice(0, 40)} className="text-ink-soft">{p}</p>)}
+              </div>
+            ))}
           </div>
-        </section>
+        </Section>
 
         {results.length > 0 && (
-          <section className="border-t border-line bg-cream/60">
-            <div className="page-container flex flex-col gap-8 py-16">
-              <span className="eyebrow">Results</span>
-              <dl className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3">
-                {results.map(({ value, label }) => (
-                  <div key={label} className="flex flex-col gap-2 bg-ivory p-6">
-                    <dd className="font-serif text-4xl text-ink">{value}</dd>
-                    <dt className="text-[15px] text-ink-muted">{label}</dt>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          </section>
+          <Section id="results" title="Results">
+            <dl className="border-t border-line">
+              {results.map(({ value, label }) => (
+                <div key={label} className="flex items-baseline justify-between gap-6 border-b border-line py-4">
+                  <dt className="text-ink-muted">{label}</dt>
+                  <dd className="heading tabular-nums">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </Section>
         )}
 
-        <section className="border-t border-line">
-          <div className="page-container grid gap-10 py-16 md:grid-cols-[1fr_1.4fr]">
-            <div className="flex flex-col gap-3">
-              <span className="eyebrow">What's next</span>
-              <h2 className="font-serif text-title text-ink">What I'd improve.</h2>
-            </div>
-            <ul className="flex flex-col gap-4">
-              {next.map((item) => (
-                <li key={item} className="flex gap-3 text-[16px] leading-relaxed text-ink-soft">
-                  <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-clay" aria-hidden="true" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
+        <Section id="next" title="What I'd improve">
+          <ul className="border-t border-line">
+            {next.map((item) => (
+              <li key={item} className="border-b border-line py-3 text-ink-soft">{item}</li>
+            ))}
+          </ul>
+        </Section>
 
-        <section className="border-t border-line bg-night text-night-text">
-          <div className="page-container flex flex-col items-start gap-5 py-16 md:flex-row md:items-center md:justify-between">
-            <div className="flex flex-col gap-2">
-              <h2 className="font-serif text-title">Have an interview coming up?</h2>
-              <p className="text-night-muted">Free: up to 4 interviews a month, or as many as you like on your own Gemini key.</p>
+        <section className="border-t border-line">
+          <div className="page-container flex flex-col items-start gap-6 py-20 md:flex-row md:items-end md:justify-between md:py-24">
+            <div className="flex flex-col gap-3">
+              <h2 className="heading">Have an interview coming up?</h2>
+              <p className="text-ink-muted">Free: up to 4 interviews a month, or as many as you like on your own Gemini key.</p>
             </div>
-            <a href={LIVE_URL} target="_blank" rel="noopener" className="btn-primary !bg-clay !text-night hover:!bg-night-clay">
+            <a href={LIVE_URL} target="_blank" rel="noopener" className="btn-accent shrink-0">
               Start a mock interview
-              <span className="material-symbols-outlined text-[18px]">arrow_outward</span>
+              <ExternalIcon />
+              <span className="sr-only">(opens in a new tab)</span>
             </a>
           </div>
         </section>

@@ -13,40 +13,34 @@ import PageMeta from "./PageMeta";
  *   eta       {string}  - Optional estimated availability e.g. "Late July 2026".
  */
 export default function WorkInProgress({
-  pageName = "This Page",
+  pageName = "This page",
   message,
   eta,
 }) {
-  const defaultMessage = `The ${pageName} section is currently being worked on. It will be ready soon — check back in a little while.`;
+  const defaultMessage = `I'm still building the ${pageName} page. Check back soon.`;
 
   return (
-    <section className="page-container flex flex-1 items-center justify-center py-24">
+    <section className="page-container flex flex-1 flex-col justify-center py-24 md:py-32">
       <PageMeta
-        title={`${pageName} — Coming Soon`}
-        description={`The ${pageName} page is currently under development. Check back soon.`}
+        title={`${pageName}: coming soon`}
+        description={`The ${pageName} page is under development. Check back soon.`}
       />
 
-      <div className="card flex w-full max-w-lg flex-col items-center gap-6 bg-white p-10 text-center">
-        <span className="flex h-16 w-16 items-center justify-center rounded-full bg-clay-tint">
-          <span className="material-symbols-outlined text-[30px] text-clay-strong">construction</span>
-        </span>
-
-        <div className="flex flex-col gap-3">
-          <span className="eyebrow">Work in progress</span>
-          <h1 className="font-serif text-4xl text-ink">{pageName}</h1>
-          <p className="text-lg leading-relaxed text-ink-muted">{message ?? defaultMessage}</p>
-        </div>
+      <div className="flex max-w-2xl flex-col gap-6">
+        <p className="eyebrow">Work in progress</p>
+        <h1 className="heading-lg">{pageName}</h1>
+        <p className="text-lede text-ink-muted">{message ?? defaultMessage}</p>
 
         {eta && (
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-cream px-4 py-1.5 text-sm text-ink-muted">
-            <span className="material-symbols-outlined text-[16px] text-clay-strong">schedule</span>
-            Expected: <span className="font-medium text-ink">{eta}</span>
-          </span>
+          <dl className="grid grid-cols-[96px_minmax(0,1fr)] gap-4 border-t border-line pt-3">
+            <dt className="text-sm text-ink-muted">Expected</dt>
+            <dd className="text-[15px] text-ink">{eta}</dd>
+          </dl>
         )}
 
-        <div className="flex flex-wrap justify-center gap-3 border-t border-line pt-6">
-          <Link to="/" className="btn-primary">Back to home</Link>
-          <Link to="/contact" className="btn-secondary">Get notified</Link>
+        <div className="flex flex-wrap gap-3 border-t border-line pt-6">
+          <Link to="/" className="btn-primary">Go to the home page</Link>
+          <Link to="/contact" className="btn-secondary">Contact me</Link>
         </div>
       </div>
     </section>

@@ -11,30 +11,39 @@ export default function BlogPage() {
         path="/blog"
       />
 
-      <section className="page-container flex flex-col gap-5 pb-12 pt-16 md:pt-24">
-        <span className="eyebrow">Writing</span>
-        <h1 className="max-w-3xl font-serif text-title-lg text-ink">Notes from the build.</h1>
-        <p className="max-w-2xl text-lg leading-relaxed text-ink-muted">
+      <header className="page-container pb-16 pt-16 md:pb-20 md:pt-24">
+        <h1 className="heading-lg max-w-3xl">Notes from the build</h1>
+        <p className="mt-6 max-w-2xl text-lede text-ink-muted">
           How the things on this site actually work, written up from the code.
         </p>
-      </section>
+      </header>
 
-      <section className="page-container pb-24">
+      <section aria-label="Posts" className="page-container pb-24">
         {posts.length === 0 ? (
-          <p className="text-ink-muted">Nothing published yet.</p>
+          <p className="border-t border-line pt-8 text-ink-muted">Nothing published yet.</p>
         ) : (
-          <ul className="flex flex-col divide-y divide-line border-y border-line">
+          <ul className="border-t border-line">
             {posts.map((p) => (
-              <li key={p.slug}>
-                <Link to={`/blog/${p.slug}`} className="group grid gap-2 py-8 md:grid-cols-[10rem_1fr] md:gap-8">
-                  <span className="font-mono text-sm text-ink-muted">
-                    {formatDate(p.date)}
-                    {p.draft && <span className="ml-2 rounded bg-clay-tint px-1.5 py-0.5 text-[11px] text-clay-deep">Draft</span>}
+              <li key={p.slug} className="border-b border-line">
+                <Link
+                  to={`/blog/${p.slug}`}
+                  className="group grid gap-3 py-8 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-10"
+                >
+                  <span className="flex items-center gap-2 md:items-start md:pt-1.5">
+                    <time dateTime={p.date} className="data">{formatDate(p.date)}</time>
+                    {p.draft && (
+                      <span className="rounded bg-signal-tint px-1.5 text-xs leading-5 text-signal-deep">Draft</span>
+                    )}
                   </span>
-                  <span className="flex flex-col gap-2">
-                    <span className="font-serif text-2xl text-ink transition-colors group-hover:text-clay-strong">{p.title}</span>
-                    <span className="text-[15px] leading-relaxed text-ink-muted">{p.summary}</span>
-                    <span className="text-xs text-ink-muted">{p.minutes} min read{p.tags.length ? ` · ${p.tags.join(", ")}` : ""}</span>
+                  <span className="flex max-w-prose flex-col gap-2">
+                    <span className="text-[1.375rem] font-semibold leading-snug text-ink transition-colors [font-stretch:108%] group-hover:text-signal-strong">
+                      {p.title}
+                    </span>
+                    <span className="text-ink-muted">{p.summary}</span>
+                    <span className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm text-ink-muted">
+                      <span>{p.minutes} min read</span>
+                      {p.tags.length > 0 && <span>{p.tags.join(", ")}</span>}
+                    </span>
                   </span>
                 </Link>
               </li>

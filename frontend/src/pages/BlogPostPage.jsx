@@ -6,33 +6,75 @@ import PageMeta from "../components/PageMeta";
 import NotFoundPage from "./NotFoundPage";
 import { getPost, loadPostBody, formatDate } from "../lib/posts";
 
-// Long-form typography for posts, in the site's palette
+// The fence language of a code block ("python"), read from its <code> child
+const codeLanguage = (node) => {
+  const cls = node?.children?.[0]?.properties?.className;
+  const lang = Array.isArray(cls) && cls.map(String).find((c) => c.startsWith("language-"));
+  return lang ? lang.slice("language-".length) : null;
+};
+
+// Long-form typography for posts: a 65ch column, 1.7 line height, code on night surfaces
 const components = {
-  h2: ({ children }) => <h2 className="mt-12 font-serif text-3xl text-ink">{children}</h2>,
-  h3: ({ children }) => <h3 className="mt-8 font-serif text-2xl text-ink">{children}</h3>,
-  p: ({ children }) => <p className="mt-5 text-[17px] leading-[1.75] text-ink-soft">{children}</p>,
+  h2: ({ children }) => (
+    <h2 className="mt-14 text-[1.5rem] font-semibold leading-tight tracking-[-0.015em] text-ink [font-stretch:112%] sm:text-[1.75rem]">
+      {children}
+    </h2>
+  ),
+  h3: ({ children }) => (
+    <h3 className="mt-10 text-[1.25rem] font-semibold leading-snug text-ink [font-stretch:106%]">{children}</h3>
+  ),
+  h4: ({ children }) => <h4 className="mt-8 font-semibold text-ink">{children}</h4>,
+  p: ({ children }) => <p className="mt-5 text-[1.0625rem] leading-[1.7] text-ink-soft sm:text-[1.125rem]">{children}</p>,
   a: ({ href, children }) => {
     const external = /^https?:|^mailto:/.test(href ?? "");
     return external
       ? <a href={href} target="_blank" rel="noopener noreferrer" className="link">{children}</a>
       : <Link to={href} className="link">{children}</Link>;
   },
-  ul: ({ children }) => <ul className="mt-5 list-disc space-y-2 pl-6 text-[17px] leading-[1.7] text-ink-soft marker:text-clay">{children}</ul>,
-  ol: ({ children }) => <ol className="mt-5 list-decimal space-y-2 pl-6 text-[17px] leading-[1.7] text-ink-soft marker:text-ink-muted">{children}</ol>,
-  blockquote: ({ children }) => <blockquote className="mt-6 border-l-2 border-clay pl-5 font-serif text-xl italic text-ink-soft">{children}</blockquote>,
-  strong: ({ children }) => <strong className="font-semibold text-ink">{children}</strong>,
-  pre: ({ children }) => (
-    <pre className="mt-6 overflow-x-auto rounded-xl bg-night p-5 font-mono text-[13px] leading-relaxed text-night-text [font-variant-ligatures:none] [&_code]:!bg-transparent [&_code]:!p-0 [&_code]:!text-[1em] [&_code]:!text-night-text">
+  ul: ({ children }) => (
+    <ul className="mt-5 list-disc space-y-2 pl-6 text-[1.0625rem] leading-[1.7] text-ink-soft marker:text-ink-faint sm:text-[1.125rem] [&_p]:mt-2">
       {children}
-    </pre>
+    </ul>
   ),
+  ol: ({ children }) => (
+    <ol className="mt-5 list-decimal space-y-2 pl-6 text-[1.0625rem] leading-[1.7] text-ink-soft marker:tabular-nums marker:text-ink-muted sm:text-[1.125rem] [&_p]:mt-2">
+      {children}
+    </ol>
+  ),
+  li: ({ children }) => <li className="pl-1">{children}</li>,
+  blockquote: ({ children }) => (
+    <blockquote className="mt-7 border-l-2 border-line-strong pl-5 [&>p:first-child]:mt-0 [&_p]:text-ink-muted">
+      {children}
+    </blockquote>
+  ),
+  strong: ({ children }) => <strong className="font-semibold text-ink">{children}</strong>,
+  pre: ({ node, children }) => {
+    const lang = codeLanguage(node);
+    return (
+      <div className="mt-7 overflow-hidden rounded-md bg-night">
+        {lang && (
+          <div className="border-b border-night-line px-5 py-2 font-mono text-[11px] leading-4 text-night-muted">{lang}</div>
+        )}
+        <pre
+          tabIndex={0}
+          className="overflow-x-auto p-5 font-mono text-[13px] leading-[1.7] text-night-text [font-variant-ligatures:none] focus-visible:ring-offset-night [&_code]:!bg-transparent [&_code]:!p-0 [&_code]:!text-[1em] [&_code]:!text-night-text"
+        >
+          {children}
+        </pre>
+      </div>
+    );
+  },
   // Inline code; code blocks reset these styles from their <pre> above
   code: ({ className, children }) => (
-    <code className={`rounded bg-cream px-1.5 py-0.5 font-mono text-[0.88em] text-ink [font-variant-ligatures:none] ${className ?? ""}`}>{children}</code>
+    <code className={`rounded bg-well px-1.5 py-0.5 font-mono text-[0.84em] text-ink [font-variant-ligatures:none] ${className ?? ""}`}>{children}</code>
   ),
-  table: ({ children }) => <div className="mt-6 overflow-x-auto"><table className="w-full border-collapse text-[15px]">{children}</table></div>,
-  th: ({ children }) => <th className="border-b border-line-strong px-3 py-2 text-left font-medium text-ink">{children}</th>,
-  td: ({ children }) => <td className="border-b border-line px-3 py-2 text-ink-soft">{children}</td>,
+  table: ({ children }) => (
+    <div className="mt-7 overflow-x-auto">
+      <table className="w-full border-collapse text-[15px] tabular-nums">{children}</table>
+    </div>
+  ),
+  th: ({ children }) => <th className="border-b border-line-strong py-2 pr-4 text-left font-semibold text-ink">{children}</th>,
+  td: ({ children }) => <td className="border-b border-line py-2 pr-4 align-top text-ink-soft">{children}</td>,
   hr: () => <hr className="my-12 border-line" />,
 };
 
@@ -73,22 +115,28 @@ export default function BlogPostPage() {
         }}
       />
 
-      <article className="page-container flex flex-col pb-24 pt-16 md:pt-24">
+      <article className="page-container pb-24 pt-16 md:pt-24">
         <div className="mx-auto w-full max-w-prose">
-          <Link to="/blog" className="inline-flex items-center gap-1 text-sm text-ink-muted hover:text-ink">
-            <span className="material-symbols-outlined text-[18px]">arrow_back</span>
+          <Link to="/blog" className="text-sm text-ink-muted transition-colors hover:text-ink">
             All writing
           </Link>
           {post.draft && (
-            <p className="mt-6 rounded-xl border border-clay/40 bg-clay-tint px-4 py-3 text-sm text-clay-deep">
+            <p className="mt-6 rounded-md border border-signal/40 bg-signal-tint px-4 py-3 text-sm text-signal-deep">
               Draft: visible in development only. Remove <code className="font-mono">draft: true</code> to publish.
             </p>
           )}
-          <h1 className="mt-6 font-serif text-title-lg text-ink">{post.title}</h1>
-          <p className="mt-4 font-mono text-sm text-ink-muted">
-            {formatDate(post.date)}
-            {post.updated && ` · updated ${formatDate(post.updated)}`} · {post.minutes} min read
-          </p>
+          <header className="mt-8 border-b border-line pb-8">
+            <h1 className="heading-lg">{post.title}</h1>
+            <p className="mt-5 flex flex-wrap gap-x-5 gap-y-1 text-sm text-ink-muted">
+              <time dateTime={post.date} className="data">{formatDate(post.date)}</time>
+              {post.updated && (
+                <span>
+                  Updated <time dateTime={post.updated} className="data">{formatDate(post.updated)}</time>
+                </span>
+              )}
+              <span>{post.minutes} min read</span>
+            </p>
+          </header>
           <div className="mt-4 min-h-[50vh]">
             {text !== null && <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>{text}</ReactMarkdown>}
           </div>

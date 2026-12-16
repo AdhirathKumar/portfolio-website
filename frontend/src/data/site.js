@@ -22,7 +22,7 @@ export const projects = [
     link: "https://ai-interviewer.akdasgupta.in",
     caseStudy: "/projects/ai-interviewer",
     status: "Live",
-    accent: "clay",
+    accent: "signal",
   },
   {
     slug: "effective-weeks",
@@ -32,7 +32,7 @@ export const projects = [
     tags: ["React", "Canvas API", "World Bank data", "Vercel"],
     link: "https://effective-weeks.akdasgupta.in",
     status: "Live",
-    accent: "olive",
+    accent: "ok",
   },
   {
     slug: "markdown-convert",
@@ -42,7 +42,7 @@ export const projects = [
     tags: ["React", "Tailwind CSS", "KaTeX", "Mermaid"],
     link: "https://markdown-convert.akdasgupta.in",
     status: "Live",
-    accent: "sky",
+    accent: "slate",
   },
 ];
 

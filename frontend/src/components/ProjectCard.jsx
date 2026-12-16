@@ -1,62 +1,54 @@
 import { Link } from "react-router-dom";
-import Chip from "./Chip";
 import ProjectArt from "./ProjectArt";
 
+/** One project as a row: an illustration of what it does, then the evidence and links. */
 export default function ProjectCard({ project, featured = false, headingLevel: Heading = "h3" }) {
   const { slug, title, tagline, desc, tags, link, caseStudy, status, accent } = project;
 
   return (
-    <article className="card card-hover group relative flex h-full flex-col overflow-hidden">
-      <ProjectArt slug={slug} accent={accent} className={`border-b border-line ${featured ? "aspect-[16/7] sm:aspect-[3/1] lg:aspect-[4/1]" : "aspect-[16/7]"}`} />
+    <article className="grid gap-6 border-t border-line py-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-12 md:py-14">
+      <a
+        href={link}
+        target="_blank"
+        rel="noopener noreferrer"
+        tabIndex={-1}
+        aria-hidden="true"
+        className="block overflow-hidden rounded-md"
+      >
+        <ProjectArt slug={slug} accent={accent} className={featured ? "aspect-[16/10]" : "aspect-[16/9]"} />
+      </a>
 
-      <div className="flex flex-1 flex-col gap-3 p-6">
-        <div className="flex items-center justify-between gap-3">
-          <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink-muted">
-            {featured && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-clay/15 px-2.5 py-0.5 text-xs font-medium text-clay-strong">
-                <span className="material-symbols-outlined text-[14px]" aria-hidden="true">star</span>
-                Featured
-              </span>
-            )}
-            {tagline}
-          </span>
+      <div className="flex flex-col gap-4">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ink-muted">
           {status && (
-            <span className="inline-flex shrink-0 items-center gap-1.5 text-xs font-medium text-olive">
-              <span className="h-1.5 w-1.5 rounded-full bg-olive" />
+            <span className="inline-flex items-center gap-1.5 font-medium text-ok">
+              <span className="h-1.5 w-1.5 rounded-full bg-ok" aria-hidden="true" />
               {status}
             </span>
           )}
+          {featured && <span>Featured project</span>}
         </div>
 
-        <Heading className="font-serif text-2xl leading-tight text-ink transition-colors group-hover:text-clay-strong">
-          {title}
-        </Heading>
+        <Heading className="heading">{title}</Heading>
+        <p className="text-lg text-ink-soft">{tagline}</p>
+        <p className="max-w-prose text-ink-muted">{desc}</p>
 
-        <p className="flex-1 text-[15px] leading-relaxed text-ink-muted">{desc}</p>
+        <p className="text-sm text-ink-muted">
+          <span className="sr-only">Built with: </span>
+          {tags.join(", ")}
+        </p>
 
-        <div className="flex flex-wrap gap-1.5 pt-1">
-          {tags.map((t) => (
-            <Chip key={t} className="!px-2.5 !py-0.5 !text-xs">{t}</Chip>
-          ))}
-        </div>
-
-        <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-2">
-          {/* Stretched link: its ::after covers the card, so the whole card opens the project */}
-          <a
-            href={link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-sm font-medium text-ink after:absolute after:inset-0 after:content-['']"
-          >
+        <div className="mt-1 flex flex-wrap items-center gap-3">
+          <a href={link} target="_blank" rel="noopener noreferrer" className="btn-secondary">
             Visit project
-            <span className="material-symbols-outlined text-[18px] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-              arrow_outward
+            <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+              north_east
             </span>
+            <span className="sr-only">(opens in a new tab)</span>
           </a>
           {caseStudy && (
-            <Link to={caseStudy} className="relative z-10 inline-flex items-center gap-1 text-sm font-medium text-clay-strong hover:text-clay-deep">
+            <Link to={caseStudy} className="btn py-2.5 text-signal hover:text-signal-strong">
               Read the case study
-              <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
             </Link>
           )}
         </div>

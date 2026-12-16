@@ -7,7 +7,7 @@ const AI_INTERVIEWER_URL = "https://ai-interviewer.akdasgupta.in/?utm_source=por
 
 const siteLinks = [
   { label: "Home", to: "/" },
-  { label: "Projects", to: "/projects" },
+  { label: "Work", to: "/projects" },
   ...(hasPublishedPosts ? [{ label: "Writing", to: "/blog" }] : []),
   { label: "About", to: "/about" },
   { label: "Contact", to: "/contact" },
@@ -15,12 +15,12 @@ const siteLinks = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-line bg-cream">
+    <footer className="border-t border-line bg-paper">
       <div className="page-container grid gap-10 py-12 md:grid-cols-[1.5fr_1fr_1fr]">
         <div className="flex flex-col gap-4">
           <Link to="/" className="flex items-center gap-2.5 text-ink">
             <Monogram />
-            <span className="text-[15px] font-semibold tracking-tight">{profile.shortName}</span>
+            <span className="text-[15px] font-semibold [font-stretch:112%]">{profile.shortName}</span>
           </Link>
           <p className="max-w-xs text-sm leading-relaxed text-ink-muted">
             {profile.role} building LLM-powered backends from {profile.location}.
@@ -36,7 +36,7 @@ export default function Footer() {
           <ul className="flex flex-col gap-2 text-sm">
             {siteLinks.map(({ label, to }) => (
               <li key={to}>
-                <Link to={to} className="text-ink-soft hover:text-clay-strong">{label}</Link>
+                <Link to={to} className="text-ink-soft hover:text-signal-strong">{label}</Link>
               </li>
             ))}
           </ul>
@@ -47,16 +47,16 @@ export default function Footer() {
           <ul className="flex flex-col gap-2 text-sm">
             {profile.links.map(({ label, href }) => (
               <li key={href}>
-                <a href={href} target="_blank" rel="noopener noreferrer" className="text-ink-soft hover:text-clay-strong">
+                <a href={href} target="_blank" rel="noopener noreferrer" className="text-ink-soft hover:text-signal-strong">
                   {label}
                 </a>
               </li>
             ))}
             <li>
-              <a href={`mailto:${profile.email}`} className="text-ink-soft hover:text-clay-strong">Email</a>
+              <a href={`mailto:${profile.email}`} className="text-ink-soft hover:text-signal-strong">Email</a>
             </li>
             <li>
-              <a href={profile.resume} target="_blank" rel="noopener noreferrer" className="text-ink-soft hover:text-clay-strong">
+              <a href={profile.resume} target="_blank" rel="noopener noreferrer" className="text-ink-soft hover:text-signal-strong">
                 Résumé
               </a>
             </li>

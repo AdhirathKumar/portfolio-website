@@ -5,8 +5,8 @@ export default function AboutPage() {
   return (
     <>
       <PageMeta
-        title="About Me"
-        description="Learn about Adhirath Kumar Dasgupta — an AI Systems Engineer from Hyderabad, India, specialising in LLMs, AI agents, RAG systems, and scalable backend development."
+        title="About"
+        description="Adhirath Kumar Dasgupta is an AI systems engineer in Hyderabad, India, building LLM pipelines, AI agents, RAG systems and scalable backends."
         path="/about"
       />
       <AboutSection />
