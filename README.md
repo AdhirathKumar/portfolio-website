@@ -63,6 +63,7 @@ portfolio-website/
 │   ├── routers/              # API endpoints (chat, contact)
 │   ├── schemas/              # Pydantic request/response schemas
 │   ├── utils/                # Rate limiter, HMAC state tokens
+│   ├── tests/                # Chat, cache and rate-limit tests
 │   ├── Dockerfile            # Cloud Run image
 │   └── main.py
 ├── frontend/                 # Vite + React client
@@ -77,6 +78,16 @@ portfolio-website/
 │   └── vercel.json           # SPA rewrites + /api proxy to Cloud Run
 └── README.md
 ```
+
+---
+
+## ✅ Checks
+
+GitHub Actions runs these for every pushed branch (`.github/workflows/ci.yml`):
+
+* **backend:** the chat endpoint, its cache and rate limit, with a stand-in for Gemini.
+* **site:** lint, a production build, and a check of every built page's title, description, address and links.
+* **posts:** runs the code in the blog posts, so readers don't copy something broken.
 
 ---
 

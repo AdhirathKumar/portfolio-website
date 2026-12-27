@@ -1,0 +1,8 @@
+# Versions the blog posts' code is tested with. Raise them now and then: readers install the latest.
+fastapi[standard]==0.168.5
+google-genai==3.12.0
+httpx==0.29.0
+pytest==9.2.0
+pytest-cov==7.1.0
+pyyaml==6.0.5
+ruff==0.17.8
