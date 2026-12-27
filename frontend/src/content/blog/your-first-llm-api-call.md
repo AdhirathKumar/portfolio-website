@@ -4,11 +4,11 @@ date: 2026-12-27
 summary: Get a free Gemini API key, write a few lines of Python, and get an answer from a language model in your own program.
 tags: Beginner, Python, Gemini API
 category: general
-series: agents
-part: 1
+series: genai
+part: 2
 ---
 
-You've used an AI chatbot. This post does the same thing from your own code: send some text to a language model and print what comes back. Everything else in this series builds on that one step.
+[Part 1](/blog/how-a-language-model-works) covered what a language model does. This part does the same thing a chatbot does, from your own code: send some text to a model and print what comes back. Everything else in this series builds on that one step.
 
 You need Python installed and a Google account. You don't need any machine learning.
 
@@ -93,4 +93,4 @@ By default, Google stores these requests so that a conversation can be continued
 
 Change the `input` to a question about today: "What is today's date?" The model may refuse, or it may guess. Either way it can't check, because all it has is the text you sent and what it learned in training.
 
-That limit is the reason agents exist, and it's where the next part starts.
+That limit is the reason agents exist, and you'll build one later in this series. First, the next part covers how to get better answers by asking better.

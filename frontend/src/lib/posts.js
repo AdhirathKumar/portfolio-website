@@ -8,7 +8,7 @@
  *   summary: One sentence for the list and the link preview.
  *   tags: Gemini, WebSockets, FastAPI
  *   category: general    (general or project; which half of the Writing page it's in)
- *   series: agents       (optional: a key of `series` below)
+ *   series: genai        (optional: a key of `series` below)
  *   part: 1              (the post's place in that series)
  *   draft: true
  *   ---
@@ -29,15 +29,19 @@ export const posts = [...index].sort((a, b) => b.date.localeCompare(a.date));
 
 // The two halves of the Writing page
 export const categories = [
-  { key: "general", title: "General topics", summary: "How LLMs and agents work, whatever you're building." },
+  { key: "general", title: "General topics", summary: "Two paths that start from zero and get harder as you go, plus posts on single topics." },
   { key: "project", title: "From my projects", summary: "How specific parts of my own projects are built, and why." },
 ];
 
 // Posts meant to be read in order. They're listed by part, above the other posts in their category.
 export const series = {
-  agents: {
-    title: "Build your first AI agent",
-    summary: "Four short parts for beginners, from one API call to a small agent that uses a tool you wrote.",
+  genai: {
+    title: "Generative AI, from scratch",
+    summary: "From how a language model works to building an AI agent and testing it. You need a little Python.",
+  },
+  backend: {
+    title: "Backend, from scratch",
+    summary: "Build one small API, then give it a database, logins, speed and a home online. You need a little Python.",
   },
 };
 

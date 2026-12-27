@@ -4,11 +4,11 @@ date: 2026-12-27
 summary: A tool is an ordinary function plus a description the model can read. The surprise is that the model never runs it. Your code does.
 tags: Beginner, AI agents, Function calling
 category: general
-series: agents
-part: 3
+series: genai
+part: 7
 ---
 
-[Part 2](/blog/what-is-an-ai-agent) described an agent as a model, some tools and a loop. This part is about the tools, and one fact that makes the rest much easier to follow:
+[Part 6](/blog/what-is-an-ai-agent) described an agent as a model, some tools and a loop. This part is about the tools, and one fact that makes the rest much easier to follow:
 
 **The model never runs a tool. It asks, and your code decides whether to do it.**
 
@@ -91,4 +91,4 @@ The model can only ask, so every request passes through code you wrote. That's w
 
 Pick something a model can't know by itself, such as the files in a folder or the weather outside. Write only the description half: a name, one or two sentences on when to use it, and its parameters. Then ask yourself whether a new colleague could use it correctly from that alone. If they couldn't, the model may struggle too.
 
-In the last part, you'll connect both halves and run it.
+In the next part, you'll connect both halves and run it.

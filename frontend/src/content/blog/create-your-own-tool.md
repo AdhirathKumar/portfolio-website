@@ -4,13 +4,13 @@ date: 2026-12-27
 summary: Connect a Python function to a language model and write the loop around it. By the end you'll have a small working agent.
 tags: Beginner, AI agents, Python, Gemini API
 category: general
-series: agents
-part: 4
+series: genai
+part: 8
 ---
 
-This is where the pieces meet. You have an API call from [part 1](/blog/your-first-llm-api-call), the loop from [part 2](/blog/what-is-an-ai-agent) and a tool from [part 3](/blog/what-is-a-tool). Put together, they make a small agent that can answer something a model can't answer alone: how many days until a date.
+This is where the pieces meet. You have an API call from [part 2](/blog/your-first-llm-api-call), the loop from [part 6](/blog/what-is-an-ai-agent) and a tool from [part 7](/blog/what-is-a-tool). Put together, they make a small agent that can answer something a model can't answer alone: how many days until a date.
 
-You need the setup from part 1: the `google-genai` library, and your key in `GEMINI_API_KEY`.
+You need the setup from part 2: the `google-genai` library, and your key in `GEMINI_API_KEY`.
 
 ## The whole program
 
@@ -136,4 +136,4 @@ Keep to tools that only read things while you're learning. Before you add one th
 
 You've built an agent: a model, a tool and a loop. Bigger ones add more tools, better error handling and ways to check the results, but the shape is the same.
 
-If you'd like to see how this looks in a real project, [Bridging Gemini Live over WebSockets](/blog/bridging-gemini-live-over-websockets) covers a voice interviewer, and [Prompt caching, semantic caching, and the simpler one I shipped](/blog/prompt-caching-vs-semantic-caching) covers making repeated answers fast.
+It worked when you tried it. The last part is about finding out whether it keeps working: how to test something whose answers change every time.

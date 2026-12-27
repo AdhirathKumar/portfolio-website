@@ -4,11 +4,11 @@ date: 2026-12-27
 summary: An agent is a language model in a loop, able to take actions and look at the results. Here's what that means, without the hype.
 tags: Beginner, AI agents
 category: general
-series: agents
-part: 2
+series: genai
+part: 6
 ---
 
-In [part 1](/blog/your-first-llm-api-call) you sent a model some text and got text back. That's all a language model does on its own. It can't check today's date, open a file or send an email. It writes.
+In [part 2](/blog/your-first-llm-api-call) you sent a model some text and got text back. That's all a language model does on its own. It can't check today's date, open a file or send an email. It writes.
 
 An agent is what you get when you give the model a way to act, and let it keep going until the job is done.
 
@@ -46,7 +46,7 @@ while True:
     conversation.append(result)    # let the model see what happened
 ```
 
-This is a sketch, so it won't run as it is. You'll write a real version in part 4.
+This is a sketch, so it won't run as it is. You'll write a real version in part 8.
 
 ## Who's in charge of the steps?
 

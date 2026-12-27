@@ -32,19 +32,48 @@ function PostRow({ post: p, label }) {
   );
 }
 
+// A numbered reading path: compact rows, so two paths fit side by side
+function SeriesPath({ path }) {
+  const minutes = path.posts.reduce((total, p) => total + p.minutes, 0);
+  return (
+    <div>
+      <h3 className="text-xl font-semibold [font-stretch:112%]">{path.title}</h3>
+      <p className="mb-6 mt-2 max-w-prose text-ink-muted lg:min-h-[3.4em]">
+        {path.summary} {path.posts.length} parts, about {minutes} minutes of reading.
+      </p>
+      <ol className="border-t border-line">
+        {path.posts.map((p) => (
+          <li key={p.slug} className="border-b border-line">
+            <Link to={`/blog/${p.slug}`} className="group flex items-baseline gap-4 py-4">
+              <span className="data w-5 shrink-0">{p.part}</span>
+              <span className="min-w-0 flex-1 font-semibold leading-snug text-ink transition-colors group-hover:text-signal-strong">
+                {p.title}
+                {p.draft && (
+                  <span className="ml-2 rounded bg-signal-tint px-1.5 text-xs font-normal leading-5 text-signal-deep">Draft</span>
+                )}
+              </span>
+              <span className="data shrink-0">{p.minutes} min</span>
+            </Link>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
 export default function BlogPage() {
   return (
     <>
       <PageMeta
         title="Writing"
-        description="Notes from building LLM systems and backends: AI agents for beginners, caching, real-time voice AI and stateless chat."
+        description="Notes from building LLM systems and backends: step-by-step paths into generative AI and backend development, plus caching, real-time voice AI and stateless chat."
         path="/blog"
       />
 
       <header className="page-container pb-16 pt-16 md:pb-20 md:pt-24">
         <h1 className="heading-lg max-w-3xl">Notes from the build</h1>
         <p className="mt-6 max-w-2xl text-lede text-ink-muted">
-          How LLM apps work, explained from the start, and how I built mine.
+          How AI apps and backends work, explained from the start, and how I built mine.
         </p>
       </header>
 
@@ -61,20 +90,16 @@ export default function BlogPage() {
           </h2>
           <p className="mt-3 max-w-prose text-ink-muted">{section.summary}</p>
 
-          {section.series.map((s) => (
-            <div key={s.key} className="mt-10">
-              <h3 className="text-xl font-semibold [font-stretch:112%]">{s.title}</h3>
-              <p className="mb-6 mt-2 max-w-prose text-ink-muted">{s.summary}</p>
-              <ol className="border-t border-line">
-                {s.posts.map((p) => (
-                  <PostRow key={p.slug} post={p} label={`Part ${p.part} · ${p.minutes} min`} />
-                ))}
-              </ol>
+          {section.series.length > 0 && (
+            <div className="mt-10 grid gap-x-12 gap-y-14 lg:grid-cols-2">
+              {section.series.map((s) => (
+                <SeriesPath key={s.key} path={s} />
+              ))}
             </div>
-          ))}
+          )}
 
           {section.posts.length > 0 && (
-            <div className="mt-10">
+            <div className={section.series.length > 0 ? "mt-16" : "mt-10"}>
               {section.series.length > 0 && (
                 <h3 className="mb-6 text-xl font-semibold [font-stretch:112%]">More to read</h3>
               )}
