@@ -89,6 +89,8 @@ GitHub Actions runs these for every pushed branch (`.github/workflows/ci.yml`):
 * **site:** lint, a production build, and a check of every built page's title, description, address and links.
 * **posts:** runs the code in the blog posts, so readers don't copy something broken.
 
+A rule on `main` refuses any commit that hasn't passed all three, so a change goes to a branch first and is merged once its checks are green.
+
 ---
 
 ## 🚢 How it's deployed
