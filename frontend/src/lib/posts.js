@@ -10,6 +10,8 @@
  *   draft: true
  *   ---
  *
+ * Dates order the list and go into the structured data; the pages deliberately don't show them.
+ *
  * The file name is the URL slug. Drafts show in `npm run dev` but are left out of production
  * builds, so a post only goes live once `draft: true` is removed. When publishing, also add
  * its URL to public/sitemap.xml.
@@ -33,6 +35,3 @@ export const loadPostBody = async (slug) => {
   const raw = await load();
   return raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, "");
 };
-
-export const formatDate = (iso) =>
-  iso ? new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }) : "";

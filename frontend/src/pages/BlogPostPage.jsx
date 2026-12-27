@@ -4,7 +4,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import PageMeta from "../components/PageMeta";
 import NotFoundPage from "./NotFoundPage";
-import { getPost, loadPostBody, formatDate } from "../lib/posts";
+import { getPost, loadPostBody } from "../lib/posts";
 
 // The fence language of a code block ("python"), read from its <code> child
 const codeLanguage = (node) => {
@@ -127,15 +127,7 @@ export default function BlogPostPage() {
           )}
           <header className="mt-8 border-b border-line pb-8">
             <h1 className="heading-lg">{post.title}</h1>
-            <p className="mt-5 flex flex-wrap gap-x-5 gap-y-1 text-sm text-ink-muted">
-              <time dateTime={post.date} className="data">{formatDate(post.date)}</time>
-              {post.updated && (
-                <span>
-                  Updated <time dateTime={post.updated} className="data">{formatDate(post.updated)}</time>
-                </span>
-              )}
-              <span>{post.minutes} min read</span>
-            </p>
+            <p className="mt-5 text-sm text-ink-muted">{post.minutes} min read</p>
           </header>
           <div className="mt-4 min-h-[50vh]">
             {text !== null && <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>{text}</ReactMarkdown>}

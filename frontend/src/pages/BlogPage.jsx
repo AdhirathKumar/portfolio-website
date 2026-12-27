@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import PageMeta from "../components/PageMeta";
-import { posts, formatDate } from "../lib/posts";
+import { posts } from "../lib/posts";
 
 export default function BlogPage() {
   return (
@@ -30,7 +30,7 @@ export default function BlogPage() {
                   className="group grid gap-3 py-8 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-10"
                 >
                   <span className="flex items-center gap-2 md:items-start md:pt-1.5">
-                    <time dateTime={p.date} className="data">{formatDate(p.date)}</time>
+                    <span className="data">{p.minutes} min read</span>
                     {p.draft && (
                       <span className="rounded bg-signal-tint px-1.5 text-xs leading-5 text-signal-deep">Draft</span>
                     )}
@@ -40,10 +40,7 @@ export default function BlogPage() {
                       {p.title}
                     </span>
                     <span className="text-ink-muted">{p.summary}</span>
-                    <span className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm text-ink-muted">
-                      <span>{p.minutes} min read</span>
-                      {p.tags.length > 0 && <span>{p.tags.join(", ")}</span>}
-                    </span>
+                    {p.tags.length > 0 && <span className="mt-1 text-sm text-ink-muted">{p.tags.join(", ")}</span>}
                   </span>
                 </Link>
               </li>
