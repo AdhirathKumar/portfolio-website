@@ -4,6 +4,7 @@ import { Helmet } from "react-helmet-async";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import Chatbot from "./components/Chatbot";
+import InterviewNudge from "./components/InterviewNudge";
 import HomePage from "./pages/HomePage";
 import UnderConstructionPage from "./pages/UnderConstructionPage";
 
@@ -70,6 +71,7 @@ function App() {
         </main>
         <Footer />
         <Chatbot />
+        <InterviewNudge />
       </div>
     </BrowserRouter>
   );
