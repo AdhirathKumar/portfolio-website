@@ -3,6 +3,7 @@ title: Prompt caching, semantic caching, and the simpler one I shipped
 date: 2026-12-27
 summary: Two kinds of LLM caching that are easy to mix up, and why the chatbot on this site uses a third. Repeated questions now come back in about 0.23 seconds.
 tags: LLMs, Caching, FastAPI, PostgreSQL
+category: general
 ---
 
 The chatbot on this site suggests a few questions to get people started: who I am, what I've built, whether I'm open to new roles. Every click on one used to be a fresh model call, even though the answer barely changes. I wanted repeated questions answered from a cache, and I started out calling that "prompt caching".

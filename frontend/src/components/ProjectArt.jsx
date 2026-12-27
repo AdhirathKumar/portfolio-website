@@ -53,8 +53,8 @@ function Conversation({ color, shown }) {
   );
   return (
     <svg viewBox="0 0 260 100" className="h-full w-full" aria-hidden="true">
-      <line x1="0" y1="50" x2="260" y2="50" stroke="#b7bdb6" strokeWidth="0.5" />
-      {you.map((h, i) => bar(h, i, 6, "#17191c", 0, "a"))}
+      <line x1="0" y1="50" x2="260" y2="50" stroke="rgb(var(--c-line-strong))" strokeWidth="0.5" />
+      {you.map((h, i) => bar(h, i, 6, "rgb(var(--c-ink))", 0, "a"))}
       {/* Pause while the model starts answering */}
       <rect
         x="96"
@@ -62,7 +62,7 @@ function Conversation({ color, shown }) {
         data-art="gap"
         width="44"
         height="3"
-        fill="#b86e00"
+        fill="rgb(var(--c-amber))"
         className="transition-[transform] duration-300 ease-out"
         style={{
           transformBox: "fill-box",
@@ -153,7 +153,7 @@ function MarkdownToDoc({ color, shown }) {
       {/* Arrow */}
       <path
         d="M118 50 h22 m-6 -6 l6 6 l-6 6"
-        stroke="#525962"
+        stroke="rgb(var(--c-ink-muted))"
         strokeWidth="1.5"
         fill="none"
         className="transition-opacity duration-300"
@@ -164,10 +164,10 @@ function MarkdownToDoc({ color, shown }) {
         className={rise}
         style={{ opacity: shown ? 1 : 0, transform: shown ? "none" : "translateY(6px)", transitionDelay: "700ms" }}
       >
-        <rect x="156" y="8" width="96" height="84" rx="3" fill="#f8f9f7" stroke="#b7bdb6" strokeWidth="0.75" />
-        <rect x="166" y="18" width="54" height="7" rx="1.5" fill="#17191c" />
+        <rect x="156" y="8" width="96" height="84" rx="3" fill="rgb(var(--c-panel))" stroke="rgb(var(--c-line-strong))" strokeWidth="0.75" />
+        <rect x="166" y="18" width="54" height="7" rx="1.5" fill="rgb(var(--c-ink))" />
         {[32, 40, 48].map((y, i) => (
-          <rect key={y} x="166" y={y} width={[74, 70, 62][i]} height="3" rx="1.5" fill="#525962" fillOpacity="0.55" />
+          <rect key={y} x="166" y={y} width={[74, 70, 62][i]} height="3" rx="1.5" fill="rgb(var(--c-ink-muted))" fillOpacity="0.55" />
         ))}
         <rect x="166" y="58" width="76" height="22" rx="1.5" fill={color} fillOpacity="0.14" />
         <path d="M172 75 l10 -8 l8 5 l12 -10 l10 7 l10 -4" stroke={color} strokeWidth="1.25" fill="none" pathLength="100" className="art-draw" />
@@ -183,9 +183,9 @@ const motifs = {
 };
 
 const accents = {
-  signal: "#2e46f5", // AI Interviewer
-  ok: "#1f7a4d", // Effective Weeks
-  slate: "#3d5a80", // MarkdownConvert
+  signal: "rgb(var(--c-signal))", // AI Interviewer
+  ok: "rgb(var(--c-ok))", // Effective Weeks
+  slate: "rgb(var(--c-slate))", // MarkdownConvert
 };
 
 export default function ProjectArt({ slug, accent = "signal", className = "" }) {

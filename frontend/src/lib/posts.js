@@ -7,6 +7,9 @@
  *   updated: 2026-10-03   (optional: when the post was last revised)
  *   summary: One sentence for the list and the link preview.
  *   tags: Gemini, WebSockets, FastAPI
+ *   category: general    (general or project; which half of the Writing page it's in)
+ *   series: agents       (optional: a key of `series` below)
+ *   part: 1              (the post's place in that series)
  *   draft: true
  *   ---
  *
@@ -23,6 +26,26 @@
 import { posts as index, loaders } from "virtual:blog-index";
 
 export const posts = [...index].sort((a, b) => b.date.localeCompare(a.date));
+
+// The two halves of the Writing page
+export const categories = [
+  { key: "general", title: "General topics", summary: "How LLMs and agents work, whatever you're building." },
+  { key: "project", title: "From my projects", summary: "How specific parts of my own projects are built, and why." },
+];
+
+// Posts meant to be read in order. They're listed by part, above the other posts in their category.
+export const series = {
+  agents: {
+    title: "Build your first AI agent",
+    summary: "Four short parts for beginners, from one API call to a small agent that uses a tool you wrote.",
+  },
+};
+
+export const getSeriesPosts = (key) =>
+  posts.filter((p) => key in series && p.series === key).sort((a, b) => a.part - b.part);
+
+export const getStandalonePosts = (category) =>
+  posts.filter((p) => p.category === category && !(p.series in series));
 
 export const hasPublishedPosts = posts.length > 0;
 

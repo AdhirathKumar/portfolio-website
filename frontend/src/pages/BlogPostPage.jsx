@@ -4,7 +4,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import PageMeta from "../components/PageMeta";
 import NotFoundPage from "./NotFoundPage";
-import { getPost, loadPostBody } from "../lib/posts";
+import { getPost, getSeriesPosts, loadPostBody, series } from "../lib/posts";
 
 // The fence language of a code block ("python"), read from its <code> child
 const codeLanguage = (node) => {
@@ -78,6 +78,15 @@ const components = {
   hr: () => <hr className="my-12 border-line" />,
 };
 
+function SeriesLink({ post, label, className = "" }) {
+  return (
+    <Link to={`/blog/${post.slug}`} className={`card card-hover group flex flex-col gap-1 px-5 py-4 ${className}`}>
+      <span className="text-sm text-ink-muted">{label}</span>
+      <span className="font-semibold leading-snug text-ink transition-colors group-hover:text-signal-strong">{post.title}</span>
+    </Link>
+  );
+}
+
 export default function BlogPostPage() {
   const { slug } = useParams();
   const post = getPost(slug);
@@ -94,6 +103,10 @@ export default function BlogPostPage() {
   }, [post]);
 
   if (!post) return <NotFoundPage />;
+  const parts = getSeriesPosts(post.series);
+  const place = parts.indexOf(post);
+  const previous = parts[place - 1];
+  const next = place >= 0 ? parts[place + 1] : undefined;
   const text = body?.slug === post.slug ? body.text : null;
 
   return (
@@ -126,12 +139,23 @@ export default function BlogPostPage() {
             </p>
           )}
           <header className="mt-8 border-b border-line pb-8">
+            {place >= 0 && (
+              <p className="mb-4 text-sm text-ink-muted">
+                {series[post.series].title}: part {post.part} of {parts.length}
+              </p>
+            )}
             <h1 className="heading-lg">{post.title}</h1>
             <p className="mt-5 text-sm text-ink-muted">{post.minutes} min read</p>
           </header>
           <div className="mt-4 min-h-[50vh]">
             {text !== null && <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>{text}</ReactMarkdown>}
           </div>
+          {text !== null && (previous || next) && (
+            <nav aria-label="Series" className="mt-16 grid gap-4 border-t border-line pt-8 sm:grid-cols-2">
+              {previous && <SeriesLink post={previous} label="Previous" />}
+              {next && <SeriesLink post={next} label="Next" className="sm:col-start-2 sm:text-right" />}
+            </nav>
+          )}
         </div>
       </article>
     </>

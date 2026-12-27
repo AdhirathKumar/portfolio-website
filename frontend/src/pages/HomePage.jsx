@@ -94,7 +94,7 @@ function ClosingCta() {
             I&apos;m open to conversations about full-time roles in AI and backend engineering.
           </p>
         </div>
-        <Link to="/contact" className="btn shrink-0 bg-paper text-ink hover:bg-white">
+        <Link to="/contact" className="btn shrink-0 bg-night-text text-night hover:bg-white">
           Start a conversation
         </Link>
       </div>

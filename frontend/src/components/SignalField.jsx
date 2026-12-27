@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { useTheme } from "../lib/theme";
 
 // A live field of requests moving through a grid, drawn on a canvas behind the hero.
 //
@@ -17,6 +18,13 @@ const TONES = {
     signal: [46, 70, 245],
     amber: [184, 110, 0],
     dotAlpha: 0.55,
+  },
+  // The paper tone in the dark theme
+  "paper-dark": {
+    dot: [72, 80, 90],
+    signal: [151, 165, 255],
+    amber: [240, 180, 90],
+    dotAlpha: 0.6,
   },
   night: {
     dot: [62, 68, 77],
@@ -39,12 +47,14 @@ function rng(seed) {
 
 export default function SignalField({ tone = "paper", className = "", spacing = 28, maxPackets = 26 }) {
   const canvasRef = useRef(null);
+  const theme = useTheme();
+  const palette = tone === "paper" && theme === "dark" ? "paper-dark" : tone;
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return undefined;
     const ctx = canvas.getContext("2d");
-    const colors = TONES[tone] ?? TONES.paper;
+    const colors = TONES[palette] ?? TONES.paper;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const rand = rng(7);
 
@@ -302,7 +312,7 @@ export default function SignalField({ tone = "paper", className = "", spacing = 
       host?.removeEventListener("pointerleave", onLeave);
       window.removeEventListener("signal-burst", onBurst);
     };
-  }, [tone, spacing, maxPackets]);
+  }, [palette, spacing, maxPackets]);
 
   return <canvas ref={canvasRef} aria-hidden="true" className={`pointer-events-none block h-full w-full ${className}`} />;
 }

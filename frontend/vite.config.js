@@ -29,6 +29,9 @@ function blogIndex() {
       updated: meta.updated ?? '',
       summary: meta.summary ?? '',
       tags: meta.tags ? meta.tags.split(',').map((t) => t.trim()).filter(Boolean) : [],
+      category: meta.category ?? 'project',
+      series: meta.series ?? '',
+      part: Number(meta.part) || 0,
       draft: meta.draft === 'true',
       minutes: Math.max(1, Math.round(body.split(/\s+/).filter(Boolean).length / 220)),
     }

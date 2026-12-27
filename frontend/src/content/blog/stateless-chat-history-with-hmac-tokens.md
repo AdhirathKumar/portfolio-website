@@ -3,6 +3,7 @@ title: Stateless chat history with HMAC-signed tokens
 date: 2026-09-30
 summary: The chatbot on this site remembers your conversation without a database. The history travels with each request, signed so it can't be edited.
 tags: FastAPI, Security, LLMs, Serverless
+category: project
 ---
 
 The chat assistant on this site (the button in the corner) remembers what you've said earlier in the conversation. The backend doesn't store that conversation anywhere. This post explains how, and why I chose to do it that way.

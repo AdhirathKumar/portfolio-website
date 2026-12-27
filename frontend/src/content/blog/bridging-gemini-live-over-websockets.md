@@ -4,6 +4,7 @@ date: 2026-09-30
 updated: 2026-10-03
 summary: How AI Interviewer relays a 15-minute spoken interview between the browser and Gemini Live, and keeps it alive when the model's connection drops.
 tags: Gemini Live, WebSockets, FastAPI, Voice AI
+category: project
 ---
 
 [AI Interviewer](https://ai-interviewer.akdasgupta.in) runs a spoken mock interview: you talk, an AI interviewer talks back, and afterwards you get a scorecard. The voice part runs on Gemini Live, Google's bidirectional streaming API. This post is about the piece in the middle: a FastAPI service that relays audio between the browser and Gemini, and why it's there at all.

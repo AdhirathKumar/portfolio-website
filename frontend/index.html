@@ -10,7 +10,18 @@
     <meta name="author" content="Adhirath Kumar Dasgupta" />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#eff1ee" />
-    <meta name="color-scheme" content="light" />
+    <meta name="color-scheme" content="light dark" />
+    <!-- Apply the theme before the first paint, so dark-theme visitors don't see a light flash (see src/lib/theme.js) -->
+    <script>
+      (function () {
+        var saved = null;
+        try { saved = localStorage.getItem("theme"); } catch (e) { /* storage unavailable */ }
+        var dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+        if (!dark) return;
+        document.documentElement.classList.add("dark");
+        document.querySelector('meta[name="theme-color"]').content = "#121417";
+      })();
+    </script>
     <link rel="canonical" href="https://akdasgupta.in/" />
 
     <!-- Open Graph -->

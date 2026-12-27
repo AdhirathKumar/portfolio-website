@@ -1,43 +1,16 @@
 /** @type {import('tailwindcss').Config} */
 
-// "Instrumented" palette: cool grey-white paper, near-black ink, one cobalt signal colour
-// for links, focus and live data, and amber reserved for latency marks in traces.
+import plugin from "tailwindcss/plugin";
+import { dark, light, onNight } from "./palette.js";
+
+const channels = (hex) => hex.match(/[0-9a-f]{2}/gi).map((c) => parseInt(c, 16)).join(" ");
+
+const variables = (theme) =>
+  Object.fromEntries(Object.entries(theme).map(([name, hex]) => [`--c-${name}`, channels(hex)]));
+
 const palette = {
-  paper: "#eff1ee", // page background
-  panel: "#f8f9f7", // raised surfaces (prompt, forms, chat)
-  well: "#e4e7e3", // inset or muted fills
-  line: "#d3d7d1",
-  "line-strong": "#b7bdb6",
-
-  ink: "#17191c",
-  "ink-soft": "#383d44",
-  "ink-muted": "#525962", // ≥ 4.5:1 on paper, panel and well
-  "ink-faint": "#8b929a", // decorative only — fails AA for body text
-
-  signal: "#2e46f5", // links, focus, live data; ≥ 4.5:1 on paper
-  "signal-strong": "#1f33d6",
-  "signal-deep": "#1a2bb8",
-  "signal-tint": "#e0e5ff",
-
-  amber: "#b86e00", // latency marks only (graphics, not text)
-  "amber-strong": "#8a5300", // amber text
-
-  ok: "#1f7a4d",
-  "ok-tint": "#dcefe4",
-
-  // Dark surfaces (closing band, code)
-  night: "#15171a",
-  "night-soft": "#1e2126",
-  "night-line": "#30353c",
-  "night-text": "#e8ebe7",
-  "night-muted": "#a3aab3",
-  "night-signal": "#97a5ff",
-  "night-amber": "#f0b45a",
-  "night-ok": "#7fd1a4",
-  "night-red": "#f28b82",
-
-  error: "#b3261e",
-  "error-tint": "#fbe9e7",
+  ...Object.fromEntries(Object.keys(light).map((name) => [name, `rgb(var(--c-${name}) / <alpha-value>)`])),
+  ...onNight,
 };
 
 export default {
@@ -95,5 +68,12 @@ export default {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    plugin(({ addBase }) => {
+      addBase({
+        ":root": { "color-scheme": "light", ...variables(light) },
+        ":root.dark": { "color-scheme": "dark", ...variables(dark) },
+      });
+    }),
+  ],
 };

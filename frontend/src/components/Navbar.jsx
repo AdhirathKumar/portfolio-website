@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { NavLink, Link, useLocation } from "react-router-dom";
 import { profile } from "../data/site";
 import Monogram from "./Monogram";
+import ThemeToggle from "./ThemeToggle";
 import { hasPublishedPosts } from "../lib/posts";
 
 const navLinks = [
@@ -49,20 +50,24 @@ export default function Navbar() {
               {label}
             </NavLink>
           ))}
-          <Link to="/contact" className="btn-primary ml-4 py-2 text-sm">
+          <ThemeToggle className="ml-2" />
+          <Link to="/contact" className="btn-primary ml-2 py-2 text-sm">
             Get in touch
           </Link>
         </div>
 
-        <button
-          className="-mr-2 inline-flex h-11 w-11 items-center justify-center rounded-md text-ink hover:bg-well md:hidden"
-          aria-label={mobileOpen ? "Close menu" : "Open menu"}
-          aria-expanded={mobileOpen}
-          aria-controls="mobile-menu"
-          onClick={() => setOpenedOn(mobileOpen ? null : pathname)}
-        >
-          <span className="material-symbols-outlined text-[24px]">{mobileOpen ? "close" : "menu"}</span>
-        </button>
+        <div className="-mr-2 flex items-center md:hidden">
+          <ThemeToggle />
+          <button
+            className="inline-flex h-11 w-11 items-center justify-center rounded-md text-ink hover:bg-well"
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-menu"
+            onClick={() => setOpenedOn(mobileOpen ? null : pathname)}
+          >
+            <span className="material-symbols-outlined text-[24px]">{mobileOpen ? "close" : "menu"}</span>
+          </button>
+        </div>
       </nav>
 
       {mobileOpen && (

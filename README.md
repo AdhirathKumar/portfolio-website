@@ -10,9 +10,9 @@ It's a decoupled app: a **Vite + React** frontend on Vercel and a **FastAPI** ba
 
 ## ✨ Features
 
-### 1. Warm, editorial design
-* **Light theme:** ivory paper tones, serif headlines (Newsreader), Geist body text and a clay accent. The colours meet WCAG AA contrast for text.
-* **Design tokens:** all colours, type sizes and shadows live in `tailwind.config.js`. Shared component classes (`.btn-*`, `.card`, `.field`, `.eyebrow`, `.page-container`) are in `src/index.css`.
+### 1. Design
+* **Light and dark themes:** cool grey-white paper with near-black ink, or the reverse, with one cobalt accent. The site follows the system setting until a visitor uses the switch in the navbar. Text colours meet WCAG AA contrast in both themes.
+* **Design tokens:** colours for both themes live in `palette.js`; type sizes and shadows live in `tailwind.config.js`. Shared component classes (`.btn-*`, `.card`, `.field`, `.eyebrow`, `.page-container`) are in `src/index.css`.
 * **Responsive and accessible:** layouts work down to 375px wide with no horizontal scroll. Form fields have linked labels, keyboard focus is visible, and animations respect `prefers-reduced-motion`.
 
 ### 2. Pages
