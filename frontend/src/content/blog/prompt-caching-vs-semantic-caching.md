@@ -1,5 +1,6 @@
 ---
 title: Prompt caching, semantic caching, and the simpler one I shipped
+seoTitle: Prompt caching vs semantic caching for LLM apps
 date: 2026-12-27
 summary: Two kinds of LLM caching that are easy to mix up, and why the chatbot on this site uses a third. Repeated questions now come back in about 0.23 seconds.
 tags: LLMs, Caching, FastAPI, PostgreSQL

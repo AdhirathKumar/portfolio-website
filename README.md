@@ -43,7 +43,7 @@ It's a decoupled app: a **Vite + React** frontend on Vercel and a **FastAPI** ba
 
 | Component | Technology |
 | :--- | :--- |
-| **Frontend** | React 19, Vite, React Router, react-helmet-async (SEO + JSON-LD) |
+| **Frontend** | React 19, Vite, React Router, react-helmet-async (SEO + JSON-LD), prerendered to HTML at build time |
 | **Styling** | Tailwind CSS 3, Google Fonts (Newsreader, Geist, JetBrains Mono), Material Symbols |
 | **Markdown** | react-markdown, remark-gfm |
 | **Backend** | FastAPI (Python 3.13, managed by `uv`) |
@@ -66,7 +66,7 @@ portfolio-website/
 │   ├── Dockerfile            # Cloud Run image
 │   └── main.py
 ├── frontend/                 # Vite + React client
-│   ├── public/               # Favicon, résumé, robots.txt, sitemap.xml
+│   ├── public/               # Favicon, résumé, robots.txt
 │   ├── src/
 │   │   ├── api/              # Backend connectors (chat stream, contact)
 │   │   ├── components/       # UI components (Navbar, Chatbot, ProjectCard…)

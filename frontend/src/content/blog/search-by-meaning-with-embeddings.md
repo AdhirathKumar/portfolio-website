@@ -1,5 +1,6 @@
 ---
 title: Search by meaning with embeddings
+seoTitle: Embeddings explained: build semantic search in Python
 date: 2026-12-27
 summary: Turn text into numbers that capture its meaning, then build a small search that finds the right answer even when no words match.
 tags: LLMs, Embeddings, Python, Gemini API

@@ -1,18 +1,19 @@
 ---
 title: Make a slow API fast
+seoTitle: Why is my API slow? Indexes, N+1 and caching
 date: 2026-12-27
 summary: Measure first, then fix the usual causes: missing indexes, too much data, repeated work and jobs that could happen later.
 tags: Backend, Databases, Performance
 category: general
 series: backend
-part: 6
+part: 8
 ---
 
 An API that's quick with fifty notes can crawl with five million. The usual causes are few, and most have simple fixes. The hard part is knowing which one you have.
 
 ## Measure before you change anything
 
-Guessing wastes time, because the slow part is often not the one you suspect. Start by finding which requests are slow. You can add this to `main.py` from [part 5](/blog/know-who-is-asking):
+Guessing wastes time, because the slow part is often not the one you suspect. Start by finding which requests are slow. You can add this to `main.py` from [part 6](/blog/know-who-is-asking):
 
 ```python
 import time
@@ -113,4 +114,4 @@ Caching comes late because it's the one most likely to cause confusing bugs.
 
 Run `index_demo.py`, then add the same index to your notes app. Change the query to search on `text` instead, and look at the plan. Does the index still help?
 
-In the last part, you'll put the app online.
+Next, you'll put the app online.

@@ -1,5 +1,6 @@
 ---
 title: What a tool is
+seoTitle: What is function calling? AI agent tools explained
 date: 2026-12-27
 summary: A tool is an ordinary function plus a description the model can read. The surprise is that the model never runs it. Your code does.
 tags: Beginner, AI agents, Function calling

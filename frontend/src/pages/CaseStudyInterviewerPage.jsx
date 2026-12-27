@@ -133,7 +133,7 @@ export default function CaseStudyInterviewerPage() {
     <>
       <PageMeta
         title="Case study: Real-Time AI Mock Interviewer"
-        description="How I built a free, speech-to-speech AI mock interviewer: a Gemini Live relay over WebSockets, turn-by-turn transcripts, schema-based grading, and a bring-your-own-key mode where the key never leaves the browser."
+        description="How I built a real-time AI mock interviewer with Gemini Live, WebSockets and FastAPI: the architecture, the key decisions and what comes next."
         path="/projects/ai-interviewer"
         type="article"
       />

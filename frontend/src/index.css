@@ -364,6 +364,16 @@
   }
 }
 
+/* Built-in page HTML, shown until the app is ready (src/main.jsx) */
+#prerender:not(:empty) + #root {
+  display: none;
+}
+
+#prerender .route-view,
+#prerender .hero-settle {
+  animation: none;
+}
+
 /* Set for a moment while the theme changes (src/lib/theme.js) */
 .theme-switching *,
 .theme-switching *::before,

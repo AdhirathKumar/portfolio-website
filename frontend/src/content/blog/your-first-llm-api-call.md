@@ -1,5 +1,6 @@
 ---
 title: Make your first LLM API call
+seoTitle: Your first LLM API call in Python (free Gemini key)
 date: 2026-12-27
 summary: Get a free Gemini API key, write a few lines of Python, and get an answer from a language model in your own program.
 tags: Beginner, Python, Gemini API

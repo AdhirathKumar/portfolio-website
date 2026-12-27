@@ -1,11 +1,12 @@
 ---
 title: Put your backend online
+seoTitle: Deploy a FastAPI app with Docker
 date: 2026-12-27
 summary: Package your API in a container, keep secrets and data in the right places, and know what to check before real people use it.
 tags: Backend, Docker, Deployment
 category: general
 series: backend
-part: 7
+part: 9
 ---
 
 Your API works on your laptop, where nobody else can reach it. Going online means running it on a computer that's always on, and dealing with a few things your laptop has let you ignore.
@@ -82,11 +83,8 @@ Check the prices and set a spending alert before you share the address.
 - **There are rate limits**, especially on login, so one person can't flood the server or guess passwords all day.
 - **You can go back** to the previous version quickly if a release breaks something.
 
-## Where you are now
+## Try this
 
-You started with a list in memory. You now know how to build an API, store data safely, refuse bad input, tell users apart, find what's slow and put it online. Larger backends have more parts, but they're made of these.
+Write down exactly what you'd do if the next release broke the app: who notices, how, and which command brings the old version back. If any step is "I'm not sure", that's the one to sort out first.
 
-Two next steps:
-
-- See the same ideas in a real project: [Stateless chat history with HMAC-signed tokens](/blog/stateless-chat-history-with-hmac-tokens) shows a different way to use tokens.
-- Add AI to your backend by following the generative AI path, starting with [how a language model works](/blog/how-a-language-model-works).
+At the moment, releasing means remembering every step yourself. In the last part, you'll hand that to a machine that also refuses to release broken code.

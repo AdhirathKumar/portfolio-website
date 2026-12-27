@@ -38,7 +38,7 @@ function SeriesPath({ path }) {
   return (
     <div>
       <h3 className="text-xl font-semibold [font-stretch:112%]">{path.title}</h3>
-      <p className="mb-6 mt-2 max-w-prose text-ink-muted lg:min-h-[3.4em]">
+      <p className="mb-6 mt-2 max-w-prose text-ink-muted lg:min-h-[4.8em]">
         {path.summary} {path.posts.length} parts, about {minutes} minutes of reading.
       </p>
       <ol className="border-t border-line">
@@ -65,9 +65,18 @@ export default function BlogPage() {
   return (
     <>
       <PageMeta
-        title="Writing"
+        title="Learn generative AI and backend development"
         description="Notes from building LLM systems and backends: step-by-step paths into generative AI and backend development, plus caching, real-time voice AI and stateless chat."
         path="/blog"
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "Blog",
+          "@id": "https://akdasgupta.in/blog#blog",
+          name: "Notes from the build",
+          url: "https://akdasgupta.in/blog",
+          author: { "@id": "https://akdasgupta.in/#person" },
+          blogPost: posts.map((p) => ({ "@type": "BlogPosting", headline: p.title, url: `https://akdasgupta.in/blog/${p.slug}` })),
+        }}
       />
 
       <header className="page-container pb-16 pt-16 md:pb-20 md:pt-24">

@@ -3,7 +3,8 @@
 import { useSyncExternalStore } from "react";
 
 const KEY = "theme";
-const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+const inBrowser = typeof window !== "undefined"; // false in the build-time render
+const systemDark = inBrowser ? window.matchMedia("(prefers-color-scheme: dark)") : null;
 const listeners = new Set();
 
 function savedTheme() {
@@ -30,8 +31,10 @@ function apply(theme) {
 }
 
 const sync = () => apply(savedTheme() ?? systemTheme());
-systemDark.addEventListener("change", sync);
-window.addEventListener("storage", (e) => e.key === KEY && sync()); // changed in another tab
+if (inBrowser) {
+  systemDark.addEventListener("change", sync);
+  window.addEventListener("storage", (e) => e.key === KEY && sync()); // changed in another tab
+}
 
 export function toggleTheme() {
   const theme = currentTheme() === "dark" ? "light" : "dark";
@@ -50,4 +53,4 @@ function subscribe(notify) {
   return () => listeners.delete(notify);
 }
 
-export const useTheme = () => useSyncExternalStore(subscribe, currentTheme);
+export const useTheme = () => useSyncExternalStore(subscribe, currentTheme, () => "light");

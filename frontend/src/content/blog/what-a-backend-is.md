@@ -1,5 +1,6 @@
 ---
 title: What a backend is
+seoTitle: What is a backend? A beginner's guide
 date: 2026-12-27
 summary: What happens between tapping a button and seeing the result: clients, servers, requests and responses, with no code yet.
 tags: Beginner, Backend, HTTP

@@ -1,14 +1,15 @@
 ---
 title: Know who is asking
+seoTitle: FastAPI authentication: passwords, tokens and logins
 date: 2026-12-27
 summary: Add sign-up and login to your API: how to store passwords safely, what a token is, and how to keep each user's notes private.
 tags: Backend, Python, Security
 category: general
 series: backend
-part: 5
+part: 6
 ---
 
-The API from [part 4](/blog/handle-bad-input-and-errors) treats everyone the same. To give each person their own notes, it has to answer two separate questions:
+The API from [part 5](/blog/handle-bad-input-and-errors) treats everyone the same. To give each person their own notes, it has to answer two separate questions:
 
 - **Authentication:** who are you?
 - **Authorisation:** are you allowed to do this?
@@ -39,6 +40,7 @@ import secrets
 import sqlite3
 import time
 from contextlib import closing
+from typing import Annotated
 
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
@@ -84,7 +86,9 @@ def hash_token(token: str) -> str:
     return hashlib.sha256(token.encode()).hexdigest()
 
 
-def current_user(credentials: HTTPAuthorizationCredentials | None = Depends(bearer)) -> int:
+def current_user(
+    credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer)] = None,
+) -> int:
     if credentials:
         with closing(connect()) as db:
             row = db.execute(
@@ -156,7 +160,7 @@ def delete_note(note_id: int, user_id: int = Depends(current_user)):
 
 To try it on `/docs`, sign up, log in and copy the token. Then press **Authorize** at the top of the page and paste it in.
 
-The tests from part 4 will now fail, because the notes routes need a login. That's the tests doing their job: they noticed that the behaviour changed.
+The tests from part 5 will now fail, because the notes routes need a login. That's the tests doing their job: they noticed that the behaviour changed.
 
 ## The lines that matter most
 
@@ -171,6 +175,6 @@ This version teaches the ideas, and it leaves things out: limits on login attemp
 
 ## Try this
 
-Write a test with two users, where the second tries to delete the first one's note. It should get a 404. Then add a `/logout` route that deletes the session.
+Sign up as two users on `/docs`, and try to delete the first one's note as the second. You should get a 404. Then add a `/logout` route that deletes the session.
 
-Next, what to do when your API gets slow.
+You just checked that by hand. Next, you'll make the computer check it every time.

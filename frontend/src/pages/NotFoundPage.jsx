@@ -9,7 +9,7 @@ export default function NotFoundPage() {
       <PageMeta
         title="Page not found"
         description="The requested page could not be found."
-        path="*"
+        noindex
       />
       <div className="flex max-w-2xl flex-col gap-6">
         <p className="data">

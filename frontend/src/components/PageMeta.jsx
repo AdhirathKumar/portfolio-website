@@ -13,6 +13,7 @@ export default function PageMeta({
   type = "website",
   jsonLd = null,
   image = DEFAULT_IMAGE,
+  noindex = false,
 }) {
   const fullTitle = title ? `${title} — ${SITE_NAME}` : `${SITE_NAME} — AI Systems Engineer`;
   const url = `${BASE_URL}${path}`;
@@ -22,7 +23,8 @@ export default function PageMeta({
       {/* Primary */}
       <title>{fullTitle}</title>
       <meta name="description" content={description} />
-      <link rel="canonical" href={url} />
+      <meta name="robots" content={noindex ? "noindex" : "index, follow, max-image-preview:large"} />
+      {!noindex && <link rel="canonical" href={url} />}
 
       {/* Open Graph */}
       <meta property="og:title" content={fullTitle} />

@@ -1,5 +1,6 @@
 ---
 title: Create your own tool
+seoTitle: Build an AI agent from scratch in Python
 date: 2026-12-27
 summary: Connect a Python function to a language model and write the loop around it. By the end you'll have a small working agent.
 tags: Beginner, AI agents, Python, Gemini API
@@ -136,4 +137,4 @@ Keep to tools that only read things while you're learning. Before you add one th
 
 You've built an agent: a model, a tool and a loop. Bigger ones add more tools, better error handling and ways to check the results, but the shape is the same.
 
-It worked when you tried it. The last part is about finding out whether it keeps working: how to test something whose answers change every time.
+It worked when you tried it. The next part is about finding out whether it keeps working: how to test something whose answers change every time.

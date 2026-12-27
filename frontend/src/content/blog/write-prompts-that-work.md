@@ -1,5 +1,6 @@
 ---
 title: Write prompts that work
+seoTitle: Prompt engineering for beginners, with Python
 date: 2026-12-27
 summary: Clear instructions, examples and a fixed output format: three habits that turn a clever demo into something your code can rely on.
 tags: Beginner, Prompting, Python, Gemini API

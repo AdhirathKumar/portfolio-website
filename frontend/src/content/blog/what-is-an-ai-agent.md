@@ -1,5 +1,6 @@
 ---
 title: What an AI agent is
+seoTitle: What is an AI agent? Explained simply
 date: 2026-12-27
 summary: An agent is a language model in a loop, able to take actions and look at the results. Here's what that means, without the hype.
 tags: Beginner, AI agents

@@ -1,5 +1,6 @@
 ---
 title: Save data in a database
+seoTitle: FastAPI with SQLite: save data in a database
 date: 2026-12-27
 summary: Move your notes out of memory and into SQLite, with just enough SQL to create, read and add rows safely.
 tags: Beginner, Backend, Python, SQL
@@ -102,4 +103,4 @@ SQLite suits small apps and learning. When several servers need the same data, p
 
 Add a `created_at` column that records when each note was written. You'll find that `CREATE TABLE IF NOT EXISTS` does nothing when the table already exists, so for now, delete `notes.db` and start again. On a real project you'd write a **migration**, a small script that changes the table without losing the data.
 
-Next: what happens when people send you things you didn't expect.
+SQLite is one kind of database among many. Next, how to choose the right one.

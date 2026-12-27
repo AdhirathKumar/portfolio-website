@@ -1,5 +1,6 @@
 ---
 title: Answer questions from your own documents
+seoTitle: What is RAG? Build it from scratch in Python
 date: 2026-12-27
 summary: Combine search with a language model so it answers from your text, shows where the answer came from, and admits when it doesn't know.
 tags: LLMs, RAG, Python, Gemini API

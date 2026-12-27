@@ -1,5 +1,6 @@
 ---
 title: Build your first API
+seoTitle: Build your first API with Python and FastAPI
 date: 2026-12-27
 summary: Write a small web server in Python with FastAPI, run it on your own computer, and send it requests from the browser.
 tags: Beginner, Backend, Python, FastAPI

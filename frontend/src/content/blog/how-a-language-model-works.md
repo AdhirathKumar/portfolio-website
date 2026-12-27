@@ -1,5 +1,6 @@
 ---
 title: How a language model works
+seoTitle: How do LLMs work? A beginner's guide
 date: 2026-12-27
 summary: Tokens, predicting the next word, and why a model can sound certain and be wrong. No maths needed.
 tags: Beginner, LLMs

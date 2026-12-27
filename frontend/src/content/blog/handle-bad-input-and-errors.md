@@ -1,11 +1,12 @@
 ---
 title: Handle bad input and errors
+seoTitle: FastAPI validation and error handling
 date: 2026-12-27
 summary: Reject bad requests clearly, return the right status codes, and write a few automatic tests so you know it all still works.
 tags: Backend, Python, FastAPI, Testing
 category: general
 series: backend
-part: 4
+part: 5
 ---
 
 So far, the notes API from [part 3](/blog/save-data-in-a-database) works when everyone behaves. Real requests are messier. People leave fields blank, ask for things that don't exist, and send far more than you planned for. Good backends expect that and say clearly what went wrong.

@@ -25,6 +25,7 @@ function blogIndex() {
     return {
       slug: file.replace(/\.md$/, ''),
       title: meta.title ?? file,
+      seoTitle: meta.seoTitle ?? '',
       date: meta.date ?? '',
       updated: meta.updated ?? '',
       summary: meta.summary ?? '',

@@ -1,5 +1,6 @@
 ---
 title: Test your AI app
+seoTitle: LLM evals for beginners: test your AI app
 date: 2026-12-27
 summary: One good answer proves very little. Build a small set of test cases and a score, so you can tell whether a change made things better or worse.
 tags: LLMs, Testing, Python, Gemini API
@@ -81,16 +82,8 @@ For an agent like the one in [part 8](/blog/create-your-own-tool), look at the s
 
 Real people will ask things you never thought of. Give them an easy way to say "this was wrong", read those cases, and add the good ones to your list. Tell people what you store, and keep personal details out of your test cases.
 
-## Where you are now
-
-You began with a model that guesses the next word. You can now call one, give it clear instructions, search by meaning, answer from documents, build an agent and check that it all works. Those pieces sit behind many of the AI products you use.
-
-Three next steps:
-
-- Make repeated answers faster and cheaper with [caching](/blog/prompt-caching-vs-semantic-caching).
-- See a larger project from the inside in [Bridging Gemini Live over WebSockets](/blog/bridging-gemini-live-over-websockets).
-- If you'd like to put your AI app online, follow the backend path, starting with [what a backend is](/blog/what-a-backend-is).
-
 ## Try this
 
 Write five cases for something you built in this series, and include one you expect to fail. Then try to fix it without breaking the others.
+
+One score is a good start. Next, how to choose measurements that show you what's really wrong.

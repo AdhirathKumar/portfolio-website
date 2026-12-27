@@ -4,7 +4,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import PageMeta from "../components/PageMeta";
 import NotFoundPage from "./NotFoundPage";
-import { getPost, getSeriesPosts, loadPostBody, series } from "../lib/posts";
+import { getLoadedPostBody, getPost, getSeriesPosts, loadPostBody, series } from "../lib/posts";
 
 // The fence language of a code block ("python"), read from its <code> child
 const codeLanguage = (node) => {
@@ -107,24 +107,44 @@ export default function BlogPostPage() {
   const place = parts.indexOf(post);
   const previous = parts[place - 1];
   const next = place >= 0 ? parts[place + 1] : undefined;
-  const text = body?.slug === post.slug ? body.text : null;
+  const text = body?.slug === post.slug ? body.text : getLoadedPostBody(post.slug);
+  const url = `https://akdasgupta.in/blog/${post.slug}`;
 
   return (
     <>
       <PageMeta
-        title={post.title}
+        title={post.seoTitle || post.title}
         description={post.summary}
         path={`/blog/${post.slug}`}
         type="article"
         jsonLd={{
           "@context": "https://schema.org",
-          "@type": "BlogPosting",
-          headline: post.title,
-          description: post.summary,
-          datePublished: post.date,
-          ...(post.updated && { dateModified: post.updated }),
-          author: { "@id": "https://akdasgupta.in/#person" },
-          mainEntityOfPage: `https://akdasgupta.in/blog/${post.slug}`,
+          "@graph": [
+            {
+              "@type": "BlogPosting",
+              "@id": `${url}#post`,
+              headline: post.title,
+              description: post.summary,
+              image: "https://akdasgupta.in/og-image.png",
+              keywords: post.tags.join(", "),
+              inLanguage: "en",
+              datePublished: post.date,
+              dateModified: post.updated || post.date,
+              author: { "@type": "Person", "@id": "https://akdasgupta.in/#person", name: "Adhirath Kumar Dasgupta", url: "https://akdasgupta.in/about" },
+              mainEntityOfPage: url,
+              ...(place >= 0 && {
+                position: post.part,
+                isPartOf: { "@type": "CreativeWorkSeries", name: series[post.series].title, url: "https://akdasgupta.in/blog" },
+              }),
+            },
+            {
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Writing", item: "https://akdasgupta.in/blog" },
+                { "@type": "ListItem", position: 2, name: post.title, item: url },
+              ],
+            },
+          ],
         }}
       />
 
@@ -147,7 +167,7 @@ export default function BlogPostPage() {
             <h1 className="heading-lg">{post.title}</h1>
             <p className="mt-5 text-sm text-ink-muted">{post.minutes} min read</p>
           </header>
-          <div className="mt-4 min-h-[50vh]">
+          <div className="mt-4 min-h-[50vh]" aria-busy={text === null}>
             {text !== null && <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>{text}</ReactMarkdown>}
           </div>
           {text !== null && (previous || next) && (
