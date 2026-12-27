@@ -1,6 +1,8 @@
+from itertools import chain
 from fastapi import APIRouter, HTTPException, status, Depends
 from schemas.chat import ChatRequest, ChatResponse
 from config import settings
+from utils.chat_cache import ChatReplyCache
 from utils.limiter import DatabaseRateLimiter
 from utils.security import create_chat_state_token, verify_chat_state_token
 
@@ -27,7 +29,7 @@ Explain how the features are enabled in a high-level, layman-understandable Engl
 Here is the description of the website features and how they are enabled:
 1. Interactive AI Chatbot (AK Bot):
    - What it does: The chat box you are using right now.
-   - How it is enabled: Powered by a fast, low-cost AI model (Gemini 3.5 Flash-Lite, with Gemini 3.5 Flash as a backup) running on the backend. It remembers the conversation without storing it in a database: the recent history travels with each message, cryptographically signed so it can't be tampered with.
+   - How it is enabled: Powered by a fast, low-cost AI model (Gemini 3.5 Flash-Lite, with Gemini 3.5 Flash as a backup) running on the backend. It remembers the conversation without storing it in a database: the recent history travels with each message, cryptographically signed so it can't be tampered with. Answers to common short questions are saved for up to a week and reused, so they appear almost instantly.
 2. Contact Form:
    - What it does: Allows visitors to send messages directly to Adhirath.
    - How it is enabled: When a visitor submits the form, the backend records the message in a database and triggers an email notification to Adhirath's personal inbox using the Resend email service.
@@ -77,6 +79,15 @@ Here is Adhirath's profile:
 2. Keep explanations high-level, simple, and in standard English. Avoid database connection strings or server hostnames.
 3. Keep responses focused and short (under 3 paragraphs). Use markdown.
 """
+
+# Models to try in sequence of preference. Flash-Lite answers in about a second;
+# Flash is slower to start but takes over when Flash-Lite is overloaded or unavailable.
+MODELS_TO_TRY = [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash"
+]
+
+reply_cache = ChatReplyCache(SYSTEM_PROMPT, *MODELS_TO_TRY)
 
 MOCK_RESPONSES = [
     {
@@ -145,6 +156,20 @@ def chat_endpoint(req: ChatRequest):
     # Cryptographically verify the client's conversation state token
     verified_history = verify_chat_state_token(req.state_token)
 
+    # Common questions are answered from the cache without calling a model
+    cached = reply_cache.get(req.message, has_history=bool(verified_history))
+    if cached:
+        cached_reply, cached_model = cached
+
+        def cached_stream_generator():
+            yield cached_reply
+            new_history = list(verified_history)
+            new_history.append({"role": "user", "content": req.message})
+            new_history.append({"role": "assistant", "content": cached_reply})
+            yield f"\n__STATE_TOKEN__:{create_chat_state_token(new_history)}"
+
+        return StreamingResponse(cached_stream_generator(), media_type="text/plain", headers={"X-Chat-Model": f"cached: {cached_model}"})
+
     # If API key is missing or is the default, use fallback mockup matching with simulated streaming
     if not client:
         def mock_stream_generator():
@@ -177,13 +202,6 @@ def chat_endpoint(req: ChatRequest):
                     parts=[types.Part.from_text(text=msg["content"])]
                 )
             )
-
-        # List of models to try in sequence of preference. Flash-Lite answers in about a second;
-        # Flash is slower to start but takes over when Flash-Lite is overloaded or unavailable.
-        MODELS_TO_TRY = [
-            "gemini-3.5-flash-lite",
-            "gemini-3.5-flash"
-        ]
 
         first_chunk = None
         response_stream = None
@@ -223,10 +241,10 @@ def chat_endpoint(req: ChatRequest):
 
         def response_stream_generator(initial_chunk, stream_iterator):
             accumulated_reply = ""
-            if initial_chunk and initial_chunk.text:
-                accumulated_reply += initial_chunk.text
-                yield initial_chunk.text
-            for chunk in stream_iterator:
+            finish_reason = None
+            for chunk in chain([initial_chunk], stream_iterator):
+                if chunk.candidates and chunk.candidates[0].finish_reason:
+                    finish_reason = chunk.candidates[0].finish_reason
                 if chunk.text:
                     accumulated_reply += chunk.text
                     yield chunk.text
@@ -239,7 +257,11 @@ def chat_endpoint(req: ChatRequest):
 
             # Append the signed token protocol chunk
             yield f"\n__STATE_TOKEN__:{new_token}"
-                    
+
+            # Only share complete answers, not ones cut off by a length limit or safety filter
+            if finish_reason == types.FinishReason.STOP:
+                reply_cache.put(req.message, bool(verified_history), accumulated_reply, selected_model)
+
         return StreamingResponse(response_stream_generator(first_chunk, response_stream), media_type="text/plain", headers={"X-Chat-Model": selected_model})
 
     except Exception as e:

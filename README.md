@@ -24,6 +24,7 @@ It's a decoupled app: a **Vite + React** frontend on Vercel and a **FastAPI** ba
 
 ### 3. AK Bot — grounded AI chatbot
 * **Model fallback:** streams from `gemini-3.5-flash-lite` and falls back to `gemini-3.5-flash` if that fails.
+* **Cached answers:** complete answers to short, common questions are kept in PostgreSQL for up to 7 days and reused without calling a model. Mid-conversation, only the suggested questions use the cache. Changing the prompt or models retires the old answers.
 * **Local failover:** if every model is rate-limited or offline, a keyword-based responder answers instead and the UI shows a notice saying so.
 * **Tamper-proof history:** conversation history goes back and forth as an HMAC-signed state token, so the server stays stateless and clients can't forge context.
 * **Persistence:** messages and open/closed state survive page changes and reloads via `sessionStorage`.
