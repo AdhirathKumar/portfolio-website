@@ -1,6 +1,11 @@
 {
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "redirects": [
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/:path*/index.html", "destination": "/:path*", "permanent": true },
+    { "source": "/articles", "destination": "/blog", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/api/:path*", "destination": "https://portfolio-backend-726940950855.asia-south1.run.app/api/:path*" }
   ],
