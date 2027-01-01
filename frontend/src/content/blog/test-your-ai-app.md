@@ -6,7 +6,7 @@ summary: One good answer proves very little. Build a small set of test cases and
 tags: LLMs, Testing, Python, Gemini API
 category: general
 series: genai
-part: 9
+part: 10
 ---
 
 You change a word in your prompt, try one question, and the answer looks better. Is it? You don't know yet. It might be luck, and you may have broken five other questions without noticing.
@@ -76,7 +76,7 @@ Use code wherever you can. It's free, fast and gives the same verdict every time
 
 ## Testing agents
 
-For an agent like the one in [part 8](/blog/create-your-own-tool), look at the steps as well as the answer. Did it call the right tool, with sensible arguments? Did it stop when it should? A right answer reached the wrong way may not be right next time.
+For an agent like the one in [part 9](/blog/create-your-own-tool), look at the steps as well as the answer. Did it call the right tool, with sensible arguments? Did it stop when it should? A right answer reached the wrong way may not be right next time.
 
 ## Keep watching after launch
 

@@ -6,10 +6,10 @@ summary: A tool is an ordinary function plus a description the model can read. T
 tags: Beginner, AI agents, Function calling
 category: general
 series: genai
-part: 7
+part: 8
 ---
 
-[Part 6](/blog/what-is-an-ai-agent) described an agent as a model, some tools and a loop. This part is about the tools, and one fact that makes the rest much easier to follow:
+[Part 7](/blog/what-is-an-ai-agent) described an agent as a model, some tools and a loop. This part is about the tools, and one fact that makes the rest much easier to follow:
 
 **The model never runs a tool. It asks, and your code decides whether to do it.**
 

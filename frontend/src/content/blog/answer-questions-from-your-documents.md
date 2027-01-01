@@ -94,4 +94,4 @@ Whatever you retrieve, the model can repeat. If some documents are only for some
 
 Add a document that contradicts another, such as "Staff get 30 days of paid leave from 2027." Ask the question again. What does the model do, and what would you want it to do?
 
-So far, your code has decided every step. Next, you'll meet programs where the model decides: agents.
+The search here is the simplest one that works. Next, you'll see how real systems make it better: vector databases, keyword search, and ways to combine them.

@@ -6,10 +6,10 @@ summary: Connect a Python function to a language model and write the loop around
 tags: Beginner, AI agents, Python, Gemini API
 category: general
 series: genai
-part: 8
+part: 9
 ---
 
-This is where the pieces meet. You have an API call from [part 2](/blog/your-first-llm-api-call), the loop from [part 6](/blog/what-is-an-ai-agent) and a tool from [part 7](/blog/what-is-a-tool). Put together, they make a small agent that can answer something a model can't answer alone: how many days until a date.
+This is where the pieces meet. You have an API call from [part 2](/blog/your-first-llm-api-call), the loop from [part 7](/blog/what-is-an-ai-agent) and a tool from [part 8](/blog/what-is-a-tool). Put together, they make a small agent that can answer something a model can't answer alone: how many days until a date.
 
 You need the setup from part 2: the `google-genai` library, and your key in `GEMINI_API_KEY`.
 

@@ -77,7 +77,7 @@ It has no reliable alarm that goes off when this happens, so a sure tone tells y
 
 ## Why the answer changes
 
-Ask the same question twice and the wording often differs, because the model picks from likely options rather than always taking the top one. That's useful for writing and awkward for testing, which is why part 9 is about testing.
+Ask the same question twice and the wording often differs, because the model picks from likely options rather than always taking the top one. That's useful for writing and awkward for testing, which is why part 10 is about testing.
 
 ## Try this
 

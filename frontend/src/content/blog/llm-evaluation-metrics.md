@@ -6,10 +6,10 @@ summary: Why accuracy can mislead, what precision and recall mean, and how to me
 tags: LLMs, Evals, Metrics, Python
 category: general
 series: genai
-part: 10
+part: 11
 ---
 
-In [part 9](/blog/test-your-ai-app) you scored an AI app with a single number. That's a good start, but one number can hide a lot. This part is about choosing metrics that show you the problem you actually have.
+In [part 10](/blog/test-your-ai-app) you scored an AI app with a single number. That's a good start, but one number can hide a lot. This part is about choosing metrics that show you the problem you actually have.
 
 ## How a good score can fool you
 

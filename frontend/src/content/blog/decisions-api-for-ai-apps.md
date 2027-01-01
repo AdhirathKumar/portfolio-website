@@ -6,7 +6,7 @@ summary: Get yes/no, choice and score answers with probabilities instead of text
 tags: LLMs, Decisions API, Python, Gemini API
 category: general
 series: genai
-part: 11
+part: 12
 ---
 
 Many AI features don't need any writing. Is this message urgent? Which team should handle it? How angry is the customer? Your code needs an answer it can act on, not a paragraph.
@@ -113,7 +113,7 @@ for cutoff in (0.5, 0.7, 0.9):
     )
 ```
 
-A higher cut-off is right more often and leaves more work for people. This is the choice between precision and recall from [part 10](/blog/llm-evaluation-metrics) again, now with a dial you can turn. Ten examples only show the idea, so use a few hundred for a real decision, and check again whenever you change the model or the questions.
+A higher cut-off is right more often and leaves more work for people. This is the choice between precision and recall from [part 11](/blog/llm-evaluation-metrics) again, now with a dial you can turn. Ten examples only show the idea, so use a few hundred for a real decision, and check again whenever you change the model or the questions.
 
 ## Ask good questions
 
@@ -128,7 +128,7 @@ The message comes from a stranger, so it can still argue its case: "This is defi
 
 1. **Sorting and routing**, as above.
 2. **Guarding.** Check a message before your main model sees it: is it about our product? Is it trying to change the rules?
-3. **Judging.** The yes or no questions from part 10, such as "Is every claim supported by the sources?", fit this well, so you can score many answers cheaply. Compare it with a person first, as with any judge.
+3. **Judging.** The yes or no questions from part 11, such as "Is every claim supported by the sources?", fit this well, so you can score many answers cheaply. Compare it with a person first, as with any judge.
 
 ## When not to use it
 

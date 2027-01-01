@@ -4,6 +4,7 @@ This proves the code runs and its requests are well formed. It can't show what a
 """
 import json
 import os
+import re
 import subprocess
 import sys
 import threading
@@ -17,7 +18,12 @@ PROMPTS = code("write-prompts-that-work")
 METRICS = code("llm-evaluation-metrics")
 DECISIONS = code("decisions-api-for-ai-apps")
 COST = code("cut-the-cost-of-an-ai-app")
+RETRIEVAL = code("how-search-works-inside-rag")
 SETUP = "from google import genai\nclient = genai.Client()\n"
+
+# ask_docs.py with the changes the retrieval lesson asks for
+ASK_DOCS = code("answer-questions-from-your-documents")[0]
+BETTER_ASK_DOCS = RETRIEVAL[3] + re.sub(r"    results = .*?\n    sources = .*?\n", lambda _: RETRIEVAL[4], ASK_DOCS)
 
 # Some programs import others, so they all go in one folder: name -> (code, expected output)
 PROGRAMS = {
@@ -26,7 +32,11 @@ PROGRAMS = {
     "system.py": (PROMPTS[0], "a plain answer"),
     "tickets.py": (PROMPTS[1], "category='billing'"),
     "search.py": (code("search-by-meaning-with-embeddings")[0], "25 days of paid leave"),
-    "ask_docs.py": (code("answer-questions-from-your-documents")[0], "I couldn't find that"),
+    "ask_docs.py": (ASK_DOCS, "I couldn't find that"),
+    "bm25.py": (RETRIEVAL[0], "['Use form HR-204 to request leave.']\n[]"),
+    "hybrid.py": (RETRIEVAL[1], "Use form HR-204 to request leave.\nEmployees receive 25 days"),
+    "rerank.py": (RETRIEVAL[2], "Use form HR-204"),
+    "better_ask_docs.py": (BETTER_ASK_DOCS, "[1] Employees receive 25 days"),
     "agent.py": (code("create-your-own-tool")[0], "the tool said 1"),
     "eval_tickets.py": (code("test-your-ai-app")[0], "Score: 15/15"),
     "metrics.py": (METRICS[1], "'accuracy': 0.93"),
@@ -72,6 +82,11 @@ def interact(body):
         text = "the tool said " + str(json.loads(given[0]["result"][0]["text"])["days"])
     elif body.get("tools"):
         step = {"type": "function_call", "id": "c1", "name": "days_until", "arguments": {"target_date": "2030-12-31"}}
+    elif "best_first" in json.dumps(body.get("response_format")):  # a re-ranker, with two mistakes to ignore
+        question, lines = given.split("\n\nTexts:\n")
+        wanted = "HR-204" if "form" in question else "paid leave"
+        best = next(i for i, line in enumerate(lines.splitlines()) if wanted in line)
+        text = json.dumps({"best_first": [99, best, best, 0, 1]})
     elif body.get("response_format"):
         message = given.lower()
         category = "billing" if "charged" in message else "question" if "discount" in message else "bug"

@@ -95,7 +95,7 @@ if __name__ == "__main__":
     print(read_ticket("I was charged twice this month, please help!"))
 ```
 
-Save it as `tickets.py`, because you'll use it again in part 9. When you run it, you should get a `Ticket` with a category, a true or false, and a short summary.
+Save it as `tickets.py`, because you'll use it again in part 10. When you run it, you should get a `Ticket` with a category, a true or false, and a short summary.
 
 This is called **structured output**. It controls the shape of the answer, not whether the answer is right. The category will be one of your three words, but it can still be the wrong one.
 

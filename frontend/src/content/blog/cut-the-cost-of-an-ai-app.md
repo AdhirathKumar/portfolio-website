@@ -6,7 +6,7 @@ summary: Work out what each request costs, then bring it down without losing qua
 tags: LLMs, Cost optimization, Python, Gemini API
 category: general
 series: genai
-part: 12
+part: 13
 ---
 
 An AI feature that costs a fraction of a cent feels free. Then ten thousand people use it every day. This part shows where the money goes and how to spend less, without making the answers worse.
@@ -94,7 +94,7 @@ interaction = client.interactions.create(
 
 ## Send each request to the cheapest thing that can handle it
 
-This is often the biggest saving. Not every message needs a language model, and a cheap decision can pick out the ones that do. Using `decide.py` from [part 11](/blog/decisions-api-for-ai-apps):
+This is often the biggest saving. Not every message needs a language model, and a cheap decision can pick out the ones that do. Using `decide.py` from [part 12](/blog/decisions-api-for-ai-apps):
 
 ```python
 from google import genai
@@ -155,7 +155,7 @@ The same pattern works with two models: send easy requests to a small one, and h
 
 ## Don't save money on wrong answers
 
-A saving that lowers quality moves the cost somewhere else, usually to your customers or your support team. So check every change against the evals from [part 9](/blog/test-your-ai-app), and compare **cost per good answer**:
+A saving that lowers quality moves the cost somewhere else, usually to your customers or your support team. So check every change against the evals from [part 10](/blog/test-your-ai-app), and compare **cost per good answer**:
 
 - Big model: $52.50 for 9,500 good answers is **$0.0055 each**.
 - Small model: $20 for 6,000 good answers is **$0.0033 each**, but 4,000 customers got a bad one.
@@ -166,7 +166,7 @@ The small model wins on paper. Whether it wins for real depends on what a bad an
 
 - **Set a budget and an alert** with your provider before launch.
 - **Limit each user**, so one person or one bug can't use up the month's money.
-- **Limit your agents.** Every step sends the conversation again, so an agent stuck in a loop gets expensive fast. The `max_steps` from [part 8](/blog/create-your-own-tool) is a cost control too.
+- **Limit your agents.** Every step sends the conversation again, so an agent stuck in a loop gets expensive fast. The `max_steps` from [part 9](/blog/create-your-own-tool) is a cost control too.
 - **Limit retries.** Trying again forever when something fails costs money as well as time.
 
 ## Where you are now
